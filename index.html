@@ -3,54 +3,272 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Santiago Metro station quiz</title>
+<title>Metro de Santiago — Station Quiz</title>
 <meta name="description" content="A quiz for learning Santiago Metro station names. A camera flies across a colored schematic map to a station, and you pick or type its name.">
 <style>
-:root{color-scheme:light;--bg:#eef0f3;--fg:#152033;--card:#fff;--bd:#c9ced6;--ok:#0a7a45;--no:#c4122f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111824;--fg:#eef1f6;--card:#19222f;--bd:#354154;--ok:#4fd093;--no:#ff7b8b}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#111824;--fg:#eef1f6;--card:#19222f;--bd:#354154;--ok:#4fd093;--no:#ff7b8b}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{
+  color-scheme:light;
+  --bg:#f4f1ea;
+  --surface:#fffdf9;
+  --surface-2:#ebe6dc;
+  --fg:#171a1f;
+  --muted:#5c616b;
+  --bd:#d6cfc2;
+  --accent:#e3002b;
+  --target:#ff7a00;
+  --ok:#0f7a49;
+  --ok-bg:#e5f5ec;
+  --no:#c4122f;
+  --no-bg:#fce8eb;
+  --shadow:0 8px 28px rgba(23,26,31,.06);
+  box-sizing:border-box;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#121417;
+    --surface:#1a1d22;
+    --surface-2:#252a32;
+    --fg:#f2f0eb;
+    --muted:#9aa1ad;
+    --bd:#303640;
+    --ok:#4fd093;
+    --ok-bg:rgba(79,208,147,.14);
+    --no:#ff7b8b;
+    --no-bg:rgba(255,123,139,.14);
+    --shadow:0 12px 32px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121417;
+  --surface:#1a1d22;
+  --surface-2:#252a32;
+  --fg:#f2f0eb;
+  --muted:#9aa1ad;
+  --bd:#303640;
+  --ok:#4fd093;
+  --ok-bg:rgba(79,208,147,.14);
+  --no:#ff7b8b;
+  --no-bg:rgba(255,123,139,.14);
+  --shadow:0 12px 32px rgba(0,0,0,.35);
+}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;padding:12px;font:16px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
-main{max-width:900px;margin:auto}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-button,input,select{font:inherit;padding:8px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg)}
-svg{width:100%;height:48vh;display:block;background:var(--card);border:1px solid var(--bd);border-radius:10px;margin:10px 0}
-path{fill:none;stroke-width:7;stroke-linejoin:round;stroke-linecap:round}
-circle{fill:var(--card);stroke:var(--fg);stroke-width:2}
-text{display:none;font-size:12px;fill:var(--fg);stroke:var(--card);stroke-width:4px;paint-order:stroke}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;
+  padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));
+  font:15px/1.45 "Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--fg);
+  -webkit-font-smoothing:antialiased;
+}
+main{max-width:920px;margin:0 auto;display:grid;gap:14px}
+
+/* Header */
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{
+  width:28px;height:28px;border-radius:8px;
+  background:var(--accent);color:#fff;
+  display:grid;place-items:center;
+  font-weight:800;font-size:15px;letter-spacing:-.04em;
+}
+h1{margin:0;font-size:18px;font-weight:750;letter-spacing:-.02em}
+.sub{font-size:12px;color:var(--muted);font-weight:500}
+#score{
+  font-size:13px;font-weight:600;color:var(--muted);
+  background:var(--surface);border:1px solid var(--bd);
+  padding:6px 12px;border-radius:999px;font-variant-numeric:tabular-nums;
+}
+
+/* Controls strip */
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.select-wrap{position:relative;display:inline-flex;align-items:center}
+select{
+  appearance:none;-webkit-appearance:none;
+  font:inherit;font-size:13px;font-weight:600;
+  padding:8px 30px 8px 12px;
+  border:1px solid var(--bd);border-radius:999px;
+  background:var(--surface);color:var(--fg);
+  cursor:pointer;transition:border-color .15s,background .15s;
+}
+select:hover{background:var(--surface-2)}
+select:focus-visible,button:focus-visible,input:focus-visible{
+  outline:2px solid var(--target);outline-offset:2px;
+}
+.select-wrap::after{
+  content:"";position:absolute;right:12px;width:6px;height:6px;
+  border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);
+  transform:translateY(-2px) rotate(45deg);pointer-events:none;
+}
+.controls .spacer{flex:1}
+.btn-ghost{
+  font:inherit;font-size:13px;font-weight:600;
+  padding:8px 12px;border:none;border-radius:999px;
+  background:transparent;color:var(--muted);cursor:pointer;
+  transition:background .15s,color .15s;
+}
+.btn-ghost:hover{background:var(--surface-2);color:var(--fg)}
+
+/* Map Card */
+.map-card{
+  position:relative;background:var(--surface);
+  border:1px solid var(--bd);border-radius:18px;
+  overflow:hidden;box-shadow:var(--shadow);
+}
+svg{width:100%;height:46vh;min-height:290px;max-height:500px;display:block}
+path{fill:none;stroke-width:7;stroke-linejoin:round;stroke-linecap:round;transition:opacity .25s}
+g{transition:opacity .25s}
+circle{
+  fill:var(--surface);stroke:var(--fg);stroke-width:2.2;
+  transform-box:fill-box;transform-origin:center;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),fill .2s,stroke .2s;
+}
+text{
+  display:none;font-size:12px;font-weight:500;
+  fill:var(--fg);stroke:var(--surface);stroke-width:4px;paint-order:stroke;
+  pointer-events:none;
+}
 .known text,svg.study g:not(.dim) text{display:block}
-.target circle{r:11px;fill:#ff8a00;stroke-width:4}
-.dim{opacity:.15}
-.hint text{display:block;font-style:italic;font-weight:600}
+.target circle{
+  fill:var(--target);stroke:var(--surface);stroke-width:2.5;
+  transform:scale(1.85);
+}
+.dim{opacity:.14}
+.hint text{display:block;font-style:italic;font-weight:700}
 .hint.dim{opacity:1}
-#msg{min-height:3em}
-#opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
-#opts button{min-height:52px}
-#opts .ok{outline:3px solid var(--ok)}
-#opts .no{outline:3px solid var(--no)}
+
+.map-badge{
+  position:absolute;top:12px;left:12px;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:5px 11px;border-radius:999px;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid var(--bd);font-size:12px;font-weight:700;
+  pointer-events:none;
+}
+.badge-dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.progress-track{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--surface-2)}
+.progress-fill{height:100%;width:0%;background:var(--target);transition:width .35s ease}
+
+/* Dock */
+.dock{
+  background:var(--surface);border:1px solid var(--bd);
+  border-radius:18px;padding:18px;box-shadow:var(--shadow);
+  display:grid;gap:14px;
+}
+.prompt-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px}
+#msg{font-size:17px;font-weight:650;letter-spacing:-.01em}
+#msg .detail{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:2px}
+#msg .ok-tag{color:var(--ok)}
+#msg .no-tag{color:var(--no)}
+
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){#opts{grid-template-columns:1fr}}
+#opts button{
+  display:flex;align-items:center;gap:10px;text-align:left;
+  font:inherit;font-size:15px;font-weight:600;
+  padding:13px 14px;min-height:52px;
+  border:1.5px solid var(--bd);border-radius:12px;
+  background:var(--surface);color:var(--fg);
+  cursor:pointer;transition:transform .08s,border-color .15s,background .15s;
+}
+#opts button:not(:disabled):hover{border-color:var(--fg);background:var(--surface-2)}
+#opts button:not(:disabled):active{transform:scale(.99)}
+#opts button:disabled{cursor:default;opacity:.6}
+#opts button.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok);opacity:1}
+#opts button.no{border-color:var(--no);background:var(--no-bg);color:var(--no);opacity:1}
+.key{
+  width:22px;height:22px;border-radius:6px;flex-shrink:0;
+  background:var(--surface-2);color:var(--muted);
+  display:grid;place-items:center;font-size:11px;font-weight:700;
+}
+button.ok .key{background:var(--ok);color:#fff}
+button.no .key{background:var(--no);color:#fff}
+
+#f{display:flex;gap:8px}
+#in{
+  flex:1;min-width:0;font:inherit;font-size:15px;font-weight:500;
+  padding:12px 14px;border:1.5px solid var(--bd);border-radius:12px;
+  background:var(--bg);color:var(--fg);
+}
+.btn-primary{
+  font:inherit;font-size:14px;font-weight:700;
+  padding:12px 18px;border:none;border-radius:12px;
+  background:var(--fg);color:var(--bg);
+  cursor:pointer;white-space:nowrap;transition:opacity .15s,transform .08s;
+}
+.btn-primary:hover{opacity:.88}
+.btn-primary:active{transform:scale(.98)}
+
+.dock-footer{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding-top:4px;border-top:1px solid var(--surface-2);
+}
+.dock-actions{display:flex;gap:6px;flex-wrap:wrap}
+.btn-sec{
+  font:inherit;font-size:13px;font-weight:600;
+  padding:8px 12px;border:1px solid var(--bd);border-radius:10px;
+  background:transparent;color:var(--fg);cursor:pointer;
+  transition:background .15s;
+}
+.btn-sec:hover{background:var(--surface-2)}
 </style>
 </head>
-<body><main>
-<div class="bar">
-<select id="ln" aria-label="Line"></select>
-<select id="md" aria-label="Answer style">
-  <option value="pick" selected>Multiple choice</option>
-  <option value="type">Type the name</option>
-  <option value="study">Study mode</option>
-</select>
-<select id="or" aria-label="Order">
-  <option value="seq">Along the line</option>
-  <option value="rnd" selected>Random</option>
-</select>
-<span id="score" aria-live="polite"></span>
-</div>
-<svg id="map" role="img" aria-label="Schematic metro map. The orange dot is the station to name."></svg>
-<div id="msg" aria-live="polite"></div>
-<div id="opts"></div>
-<form id="f" class="bar"><input id="in" autocomplete="off" aria-label="Station name" placeholder="Station name"><button>Check answer</button></form>
-<div class="bar" style="margin-top:8px"><button id="hint">Show nearby names</button><button id="skip">I don’t know</button><button id="next">Next station</button><button id="restart">Start over</button></div>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">M</div>
+      <div>
+        <h1>Santiago Metro</h1>
+        <div class="sub">Station quiz &amp; schematic trainer</div>
+      </div>
+    </div>
+    <span id="score" aria-live="polite"></span>
+  </header>
+
+  <div class="controls">
+    <div class="select-wrap"><select id="ln" aria-label="Line"></select></div>
+    <div class="select-wrap">
+      <select id="md" aria-label="Mode">
+        <option value="pick" selected>Multiple choice</option>
+        <option value="type">Type the name</option>
+        <option value="study">Study mode</option>
+      </select>
+    </div>
+    <div class="select-wrap">
+      <select id="or" aria-label="Order">
+        <option value="seq">Along the line</option>
+        <option value="rnd" selected>Random</option>
+      </select>
+    </div>
+    <div class="spacer"></div>
+    <button id="restart" class="btn-ghost" type="button">Start over</button>
+  </div>
+
+  <div class="map-card">
+    <div class="map-badge"><span class="badge-dot" id="bdot"></span><span id="btext">All lines</span></div>
+    <svg id="map" role="img" aria-label="Schematic metro map. The orange dot is the station to name."></svg>
+    <div class="progress-track"><div class="progress-fill" id="pbar"></div></div>
+  </div>
+
+  <section class="dock" aria-label="Quiz controls">
+    <div class="prompt-row">
+      <div id="msg" aria-live="polite"></div>
+    </div>
+    <div id="opts"></div>
+    <form id="f"><input id="in" autocomplete="off" aria-label="Station name" placeholder="Type station name…"><button class="btn-primary">Check</button></form>
+    <div class="dock-footer">
+      <div class="dock-actions">
+        <button id="hint" class="btn-sec" type="button">Show nearby</button>
+        <button id="skip" class="btn-sec" type="button">I don’t know</button>
+      </div>
+      <button id="next" class="btn-primary" type="button">Next station →</button>
+    </div>
+  </section>
 </main>
 <script>
 const L=[
@@ -63,6 +281,7 @@ const L=[
 ["4A","#27a9e1","La Cisterna;San Ramón;Santa Rosa;La Granja;Santa Julia@1040,980;Vicuña Mackenna"]];
 
 const $=id=>document.getElementById(id),P={},S={},G={},svg=$("map");
+const listFmt=new Intl.ListFormat("en",{type:"conjunction"});
 let paths="",dots="";
 for(const l of L){
  const a=l[2]=l[2].split(";").map(t=>{const[n,c]=t.split("@");if(c)P[n]=c.split(",").map(Number);return n});
@@ -81,11 +300,14 @@ svg.innerHTML=paths+dots;
 svg.querySelectorAll("g").forEach(g=>G[g.dataset.n]=g);
 
 let view=[0,0,1540,1360],raf,timer,queue,cur,answered,ok,tries,total;
-function fly(n){
+function fly(n,instant){
+ if(!n)return;
  cancelAnimationFrame(raf);
- const r=svg.getBoundingClientRect(),k=r.height/r.width,w=Math.max(340,r.width*.55),[x,y]=P[n];
- const from=view.slice(),to=[x-w/2,y-w*k/2,w,w*k],far=Math.min(600,Math.hypot(from[0]+from[2]/2-x,from[1]+from[3]/2-y));
- const dur=matchMedia("(prefers-reduced-motion:reduce)").matches?1:1100,t0=performance.now();
+ const r=svg.getBoundingClientRect();
+ if(!r.width||!r.height)return;
+ const k=r.height/r.width,w=Math.max(360,r.width*.55),[x,y]=P[n];
+ const from=view.slice(),to=[x-w/2,y-w*k/2,w,w*k],far=instant?0:Math.min(600,Math.hypot(from[0]+from[2]/2-x,from[1]+from[3]/2-y));
+ const dur=instant||matchMedia("(prefers-reduced-motion:reduce)").matches?1:1050,t0=performance.now();
  (function step(now){
   const t=Math.min(1,Math.max(0,(now-t0)/dur)),e=t*t*(3-2*t),b=Math.sin(Math.PI*e)*far;
   view=from.map((v,i)=>v+(to[i]-v)*e);
@@ -93,19 +315,29 @@ function fly(n){
   if(t<1)raf=requestAnimationFrame(step);
  })(t0);
 }
+window.addEventListener("resize",()=>fly(cur,true));
+
 const stops=id=>L.find(l=>l[0]===id)[2];
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 const norm=t=>t.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/universidad/g,"u").replace(/presidente |puente /g,"").replace(/[^a-z0-9]/g,"");
 const isStudy=()=>$("md").value==="study";
-const status=()=>{
- if(isStudy())$("score").textContent=`${total-queue.length} of ${total} studied`;
- else $("score").textContent=`${ok}/${tries} correct, ${queue.length+(cur&&!answered?1:0)} to go`;
-};
+const fmtLines=arr=>`Line${arr.length>1?"s":""} ${listFmt.format(arr)}`;
+function updateBadge(id){
+ const line=L.find(l=>l[0]===id);
+ $("bdot").style.background=line?line[1]:"var(--accent)";
+ $("btext").textContent=line?`Line ${line[0]}`:"All lines";
+}
+function status(){
+ const done=Math.max(0,total-queue.length-(cur&&!answered?1:0));
+ $("pbar").style.width=`${total?(done/total)*100:0}%`;
+ if(isStudy())$("score").textContent=`${total-queue.length} / ${total}`;
+ else $("score").textContent=`${ok}/${tries} correct · ${queue.length+(cur&&!answered?1:0)} left`;
+}
 function start(){
  const id=$("ln").value,pool=id?stops(id):Object.keys(S);
  queue=$("or").value==="rnd"?shuffle(pool):[...pool];
- total=pool.length;
- ok=tries=0;
+ total=pool.length;ok=tries=0;
+ updateBadge(id);
  svg.classList.toggle("study",isStudy());
  for(const n in S)G[n].setAttribute("class",id&&!S[n].includes(id)?"dim":"");
  svg.querySelectorAll("path").forEach(p=>p.classList.toggle("dim",!!id&&p.dataset.l!==id));
@@ -114,7 +346,7 @@ function start(){
 let hintTimer;
 function hideHints(){clearTimeout(hintTimer);for(const n in G)G[n].classList.remove("hint")}
 function hint(){
- if(!cur)return;
+ if(!cur||answered)return;
  hideHints();
  const near=new Set(S[cur].flatMap(id=>{const a=stops(id),i=a.indexOf(cur);return[a[i-1],a[i+1]]}));
  for(const n in S)if(n!==cur&&(near.has(n)||Math.hypot(P[n][0]-P[cur][0],P[n][1]-P[cur][1])<130))G[n].classList.add("hint");
@@ -131,43 +363,61 @@ function ask(){
  $("next").hidden=!cur||!study;
  status();
  if(!cur){
-  $("msg").textContent=study
-   ?`Finished studying all ${total} stations. Choose another line or start over.`
-   :`Finished: ${ok} correct out of ${tries} answers. Choose another line or start over.`;
+  $("msg").innerHTML=study
+   ?`All ${total} stations reviewed.<span class="detail">Pick another line or start over.</span>`
+   :`Finished — ${ok} of ${tries} correct.<span class="detail">Pick another line or start over.</span>`;
   return;
  }
  G[cur].classList.add("target");
  if(study){
-  $("msg").innerHTML=`<strong>${cur}</strong> (line ${S[cur].join(" and ")})`;
+  $("msg").innerHTML=`${cur}<span class="detail">${fmtLines(S[cur])}</span>`;
   $("next").focus({preventScroll:true});
   fly(cur);
   return;
  }
- $("msg").textContent="Which station is the orange dot?";
+ $("msg").innerHTML=`Which station is this?<span class="detail">Locate the orange dot on the map.</span>`;
  G[cur].classList.remove("known");
  if(typing){$("in").value="";$("in").focus({preventScroll:true})}
  else{
-  const others=[...new Set(S[cur].flatMap(stops))].filter(n=>n!==cur);
-  for(const n of shuffle([cur,...shuffle(others).slice(0,3)])){
-   const b=document.createElement("button");b.textContent=n;b.onclick=()=>answer(n,b);$("opts").append(b);
-  }
+  let others=[...new Set(S[cur].flatMap(stops))].filter(n=>n!==cur);
+  if(others.length<3)others=Object.keys(S).filter(n=>n!==cur);
+  shuffle([cur,...shuffle(others).slice(0,3)]).forEach((n,i)=>{
+   const b=document.createElement("button");
+   b.innerHTML=`<span class="key">${i+1}</span><span>${n}</span>`;
+   b.onclick=()=>answer(n,b);
+   $("opts").append(b);
+  });
  }
- fly(cur);hint();
+ fly(cur);
 }
 function answer(text,btn){
  if(answered||!cur)return;
- answered=true;tries++;
+ answered=true;tries++;hideHints();
  const right=norm(text)===norm(cur);
  if(right)ok++;else queue.splice(3,0,cur);
- $("msg").innerHTML=`<strong style="color:var(--${right?"ok":"no"})">${right?"Correct":"Not quite"}</strong>: ${cur} (line ${S[cur].join(" and ")})${right?"":". It will come back soon."}`;
+ $("msg").innerHTML=`<span class="${right?"ok-tag":"no-tag"}">${right?"Correct":"Not quite"}</span> — ${cur}<span class="detail">${fmtLines(S[cur])}${right?"":" · Will repeat shortly"}</span>`;
  G[cur].classList.add("known");
- for(const b of $("opts").children){if(b.textContent===cur)b.className="ok";b.disabled=true}
- if(btn&&!right)btn.className="no";
- $("f").hidden=$("skip").hidden=$("hint").hidden=true;$("next").hidden=false;
+ for(const b of $("opts").children){
+  if(b.lastChild.textContent===cur)b.classList.add("ok");
+  b.disabled=true;
+ }
+ if(btn&&!right)btn.classList.add("no");
+ $("f").hidden=$("skip").hidden=$("hint").hidden=true;
+ $("next").hidden=false;
  $("next").focus({preventScroll:true});
  status();
  if(right)timer=setTimeout(ask,1300);
 }
+
+document.addEventListener("keydown",e=>{
+ if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT")return;
+ const k=e.key.toLowerCase();
+ if(["1","2","3","4"].includes(k)&&$("opts").children[k-1]&&!answered)$("opts").children[k-1].click();
+ else if(k==="h"&&!$("hint").hidden)hint();
+ else if(k==="s"&&!$("skip").hidden)answer("");
+ else if((k==="enter"||k===" ")&&!$("next").hidden&&document.activeElement!==$("next")){e.preventDefault();ask()}
+});
+
 $("f").onsubmit=e=>{e.preventDefault();if($("in").value.trim())answer($("in").value)};
 $("skip").onclick=()=>answer("");
 $("next").onclick=ask;
