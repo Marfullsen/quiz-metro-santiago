@@ -1,91 +1,151 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Metro de Santiago — Station Quiz</title><meta name="description" content="A 10-question quiz for learning Santiago Metro next, previous, and in-between stations.">
-<style>:root{color-scheme:light;--bg:#f4f1ea;--surface:#fffdf9;--card:#fffdf9;--surface-2:#ebe6dc;--ink:#171a1f;--fg:#171a1f;--muted:#5c616b;--bd:#d6cfc2;--accent:#d9261c;--target:#ff7a00;--ok:#0f7a49;--ok-bg:#e5f5ec;--no:#c4122f;--no-bg:#fce8eb;--shadow:0 8px 28px rgba(23,26,31,.06);box-sizing:border-box}
+<style>
 
-@media(prefers-color-scheme:dark){
-    :root:not([data-theme="light"]){
-        color-scheme:dark;--bg:#121417;--surface:#1a1d22;--card:#1a1d22;--surface-2:#252a32;--ink:#f2f0eb;--fg:#f2f0eb;--muted:#9aa1ad;--bd:#303640;--ok:#4fd093;--ok-bg:rgba(79,208,147,.14);--no:#ff7b8b;--no-bg:rgba(255,123,139,.14);--shadow:0 12px 32px rgba(0,0,0,.35)
-    }
-    :root[data-theme="dark"]{color-scheme:dark;--bg:#121417;--surface:#1a1d22;--card:#1a1d22;--surface-2:#252a32;--ink:#f2f0eb;--fg:#f2f0eb;--muted:#9aa1ad;--bd:#303640;--ok:#4fd093;--ok-bg:rgba(79,208,147,.14);--no:#ff7b8b;--no-bg:rgba(255,123,139,.14);--shadow:0 12px 32px rgba(0,0,0,.35)}
+/* ===== Color mode: the only place light/dark is decided ===== */
+:root { color-scheme: light dark; --fg: var(--ink); --card: var(--surface); }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+/* ===== Themes: every color is light-dark(light, dark) ===== */
+:root, .theme-swatch[data-v="default"] {
+  --bg: light-dark(#f4f1ea, #121417);
+  --surface: light-dark(#fffdf9, #1a1d22);
+  --surface-2: light-dark(#ebe6dc, #252a32);
+  --ink: light-dark(#171a1f, #f2f0eb);
+  --muted: light-dark(#5c616b, #9aa1ad);
+  --bd: light-dark(#d6cfc2, #303640);
+  --accent: #d9261c;
+  --on-accent: #fff;
+  --target: #ff7a00;
+  --ok: light-dark(#0f7a49, #4fd093);
+  --ok-bg: light-dark(#e5f5ec, #143526);
+  --no: light-dark(#c4122f, #ff7b8b);
+  --no-bg: light-dark(#fce8eb, #3d1b22);
+  --shadow: 0 10px 30px light-dark(rgb(23 26 31 / .08), rgb(0 0 0 / .35));
 }
-/* Midnight: Electric Indigo & Neon Magenta (Cyberpunk/Synthwave night) */
-:root[data-theme-name="midnight"] {
-  color-scheme: dark;
-  --bg: #130b2e;
-  --surface: #1e1347;
-  --card: #1e1347;
-  --surface-2: #2c1d66;
-  --ink: #f5f0ff;
-  --fg: #f5f0ff;
-  --muted: #a68cff;
-  --bd: #432b99;
-  --accent: #ff2e97;
-  --shadow: 0 12px 32px rgba(90, 20, 255, 0.35);
+:root[data-theme-name="clay"], .theme-swatch[data-v="clay"] {
+  --bg: light-dark(#e9eef7, #171b26);
+  --surface: light-dark(#f4f7fc, #222838);
+  --surface-2: light-dark(#e0e7ff, #2d3450);
+  --ink: light-dark(#334155, #e2e8f0);
+  --muted: light-dark(#64748b, #94a3b8);
+  --bd: transparent;
+  --accent: light-dark(#6366f1, #818cf8);
+  --on-accent: light-dark(#fff, #11142b);
+  --target: #f59e0b;
+  --hi: light-dark(rgb(255 255 255 / .9), rgb(255 255 255 / .06));
+  --lo: light-dark(rgb(148 163 184 / .35), rgb(0 0 0 / .5));
+  --raise: 4px 4px 10px var(--lo), -3px -3px 8px var(--hi);
+  --press: inset 3px 3px 6px var(--lo), inset -2px -2px 4px var(--hi);
+  --shadow: 16px 16px 32px var(--lo), -10px -10px 24px var(--hi), inset 0 2px 4px var(--hi);
+}
+:root[data-theme-name="midnight"], .theme-swatch[data-v="midnight"] {
+  --bg: light-dark(#f1ecff, #130b2e);
+  --surface: light-dark(#fbf9ff, #1e1347);
+  --surface-2: light-dark(#e3d9ff, #2c1d66);
+  --ink: light-dark(#1e1347, #f5f0ff);
+  --muted: light-dark(#6a4fc4, #a68cff);
+  --bd: light-dark(#c3b0f5, #432b99);
+  --accent: light-dark(#d6006f, #ff2e97);
+  --on-accent: light-dark(#fff, #130b2e);
+}
+:root[data-theme-name="forest"], .theme-swatch[data-v="forest"] {
+  --bg: light-dark(#e6f5ec, #0a1f15);
+  --surface: light-dark(#f4fbf7, #112b1e);
+  --surface-2: light-dark(#d2ebd9, #1a3d2b);
+  --ink: light-dark(#0b3320, #e4f6ea);
+  --muted: light-dark(#2d7a53, #84c9a2);
+  --bd: light-dark(#88cba1, #2c5c42);
+  --accent: light-dark(#008a50, #00d67e);
+  --on-accent: light-dark(#fff, #06190f);
+}
+:root[data-theme-name="sunset"], .theme-swatch[data-v="sunset"] {
+  --bg: light-dark(#fff0e6, #25101a);
+  --surface: light-dark(#fff9f5, #351725);
+  --surface-2: light-dark(#ffd9c2, #4c2133);
+  --ink: light-dark(#421224, #ffe9de);
+  --muted: light-dark(#a33c4e, #f0a08f);
+  --bd: light-dark(#ffb085, #6e3347);
+  --accent: light-dark(#d93a18, #ff7152);
+  --on-accent: light-dark(#fff, #25101a);
+}
+:root[data-theme-name="ocean"], .theme-swatch[data-v="ocean"] {
+  --bg: light-dark(#e3f8fb, #003847);
+  --surface: light-dark(#f5fdfe, #004e64);
+  --surface-2: light-dark(#c6eef4, #006985);
+  --ink: light-dark(#00313f, #e0fbff);
+  --muted: light-dark(#00708c, #66e0ff);
+  --bd: light-dark(#8fd6e3, #008eb3);
+  --accent: light-dark(#007f70, #00f5d4);
+  --on-accent: light-dark(#fff, #00313f);
+}
+:root[data-theme-name="mono"], .theme-swatch[data-v="mono"] {
+  --bg: light-dark(#f4f5f7, #0f1115);
+  --surface: light-dark(#fff, #181b21);
+  --surface-2: light-dark(#e2e6eb, #272c35);
+  --ink: light-dark(#111318, #f3f4f6);
+  --muted: light-dark(#5a6270, #9ca3af);
+  --bd: light-dark(#c5ccd6, #353c48);
+  --accent: light-dark(#2563eb, #60a5fa);
+  --on-accent: light-dark(#fff, #0b1220);
 }
 
-/* Forest: Bright Botanical Emerald & Warm Sunlight (Daylight conservatory) */
-:root[data-theme-name="forest"] {
-  color-scheme: light;
-  --bg: #e6f5ec;
-  --surface: #f4fbf7;
-  --card: #f4fbf7;
-  --surface-2: #d2ebd9;
-  --ink: #0b3320;
-  --fg: #0b3320;
-  --muted: #2d7a53;
-  --bd: #88cba1;
-  --accent: #00b86b;
-  --shadow: 0 10px 28px rgba(0, 120, 65, 0.16);
-}
+/* ===== Parts that had fixed colors ===== */
+:root .brand-mark { color: var(--on-accent); }
+:root button.ok .key, :root button.no .key { color: var(--surface); }
+.theme-swatch .swatch-bg { background: var(--bg) !important; }
+.theme-swatch .swatch-surface { background: var(--surface) !important; }
+.theme-swatch .swatch-accent { background: var(--accent) !important; }
 
-/* Sunset: Warm Tropical Coral, Peach & Amber (Golden hour) */
-:root[data-theme-name="sunset"] {
-  color-scheme: light;
-  --bg: #fff0e6;
-  --surface: #fff9f5;
-  --card: #fff9f5;
-  --surface-2: #ffd9c2;
-  --ink: #421224;
-  --fg: #421224;
-  --muted: #b84a5b;
-  --bd: #ffb085;
-  --accent: #ff4e2a;
-  --shadow: 0 12px 28px rgba(255, 78, 42, 0.18);
-}
-
-/* Ocean: Vibrant Lagoon Teal & Aqua (Clear tropical water) */
-:root[data-theme-name="ocean"] {
-  color-scheme: dark;
-  --bg: #003847;
-  --surface: #004e64;
-  --card: #004e64;
-  --surface-2: #006985;
-  --ink: #e0fbff;
-  --fg: #e0fbff;
-  --muted: #66e0ff;
-  --bd: #008eb3;
-  --accent: #00f5d4;
-  --shadow: 0 12px 32px rgba(0, 24, 38, 0.55);
-}
-
-/* Mono: Crisp Paper White with Electric Cobalt Accent (Modern editorial) */
-:root[data-theme-name="mono"] {
-  color-scheme: light;
-  --bg: #f4f5f7;
-  --surface: #ffffff;
-  --card: #ffffff;
-  --surface-2: #e2e6eb;
-  --ink: #111318;
-  --fg: #111318;
-  --muted: #5a6270;
-  --bd: #c5ccd6;
-  --accent: #2563eb;
-  --shadow: 0 8px 24px rgba(17, 19, 24, 0.1);
+/* ===== Clay shapes ===== */
+:root {
+  --hi: light-dark(rgb(255 255 255 / .9), rgb(255 255 255 / .06));
+  --lo: light-dark(rgb(148 163 184 / .35), rgb(0 0 0 / .5));
+  --raise: 4px 4px 10px var(--lo), -3px -3px 8px var(--hi);
+  --press: inset 3px 3px 6px var(--lo), inset -2px -2px 4px var(--hi);
+  --shadow: 16px 16px 32px var(--lo), -10px -10px 24px var(--hi), inset 0 2px 4px var(--hi);
+  .map-card, .dock { border: none; border-radius: 1.75rem; box-shadow: var(--shadow); }
+  #msg .detail {
+    display: inline-block; margin-top: 6px; padding: .28rem .7rem; border-radius: 999px;
+    font-size: 12px; font-weight: 800;
+    background: light-dark(#fef08a, #4a3f0a); color: light-dark(#854d0e, #fde68a);
+  }
+  #opts button {
+    border: none; border-radius: 1.15rem;
+    background: var(--surface-2); color: light-dark(#312e81, #e0e7ff);
+    box-shadow: var(--raise), inset 0 -3px 6px rgb(99 102 241 / .18), inset 0 3px 6px var(--hi);
+    transition: transform .16s cubic-bezier(.34, 1.56, .64, 1);
+  }
+  #opts button:not(:disabled):hover { transform: scale(1.03); }
+  #opts button:not(:disabled):active { transform: scale(.95); }
+  #opts button.ok { background: light-dark(#bbf7d0, #14432a); color: light-dark(#166534, #bbf7d0); }
+  #opts button.no { background: light-dark(#fecaca, #4c1d1d); color: light-dark(#991b1b, #fecaca); }
+  .key {
+    width: 1.55rem; height: 1.55rem; border-radius: 999px; font-size: .72rem; font-weight: 800;
+    background: var(--surface); color: var(--accent); box-shadow: var(--raise);
+  }
+  button.ok .key, button.no .key { background: var(--surface); color: var(--ink); }
+  .btn-sec, .chip, .btn-icon, .map-badge, .map-zoom button, #score {
+    border: none; border-radius: 999px; box-shadow: var(--raise);
+  }
+  .btn-sec { background: var(--surface-2); }
+  .btn-primary { background: var(--accent); color: var(--on-accent); border-radius: 999px; box-shadow: var(--raise); }
+  .btn-primary:hover { opacity: 1; transform: scale(1.02); }
+  #in, .drawer select { border: none; border-radius: 1rem; background: var(--surface); box-shadow: var(--press); }
+  .lang-group { border: none; box-shadow: var(--press); }
+  .chip:hover { transform: translateY(-2px); }
+  .chip[aria-pressed="true"] { box-shadow: var(--press); }
+  .btn-icon:hover { transform: scale(1.05); }
+  .lang-btn[aria-pressed="true"], .btn-icon[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 }
     *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-padding-top:env(safe-area-inset-top,0px)}
     body{margin:0;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));font:15px/1.45 "Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;background-image: url("./metro-pattern.png");}
     main{max-width:920px;margin:0 auto;display:grid;gap:14px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.04em}h1{margin:0;font-size:18px;font-weight:750;letter-spacing:-.02em}.sub{font-size:12px;color:var(--muted);font-weight:500}.header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lang-group{display:inline-flex;align-items:center;width:fit-content;padding:2px;border-radius:999px;background:var(--bg);border:1px solid var(--bd)}.lang-btn{font:inherit;font-size:12px;font-weight:700;padding:5px 12px;border:none;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}.lang-btn[aria-pressed="true"]{background:var(--fg);color:var(--bg)}#score{font-size:13px;font-weight:650;color:var(--muted);background:var(--surface);border:1px solid var(--bd);padding:6px 12px;border-radius:999px;font-variant-numeric:tabular-nums}.btn-icon{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:650;padding:7px 12px;border:1px solid var(--bd);border-radius:999px;background:var(--surface);color:var(--fg);cursor:pointer;transition:background .15s,border-color .15s,color .15s}.btn-icon:hover{background:var(--surface-2)}.btn-icon[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}#themeMode svg{display:none}
-#themeMode svg.active{display:block}.btn-icon svg{width:16px;height:16px;min-width:0;min-height:0;flex-shrink:0;display:block}.btn-icon:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--target);outline-offset:2px}.map-card{position:relative;background:var(--surface);border:1px solid var(--bd);border-radius:7px;overflow:hidden;box-shadow:var(--shadow)}svg#map{width:100%;height:44vh;min-height:270px;max-height:480px;display:block;user-select:none;-webkit-user-select:none}svg#map.study{cursor:grab;touch-action:none}svg#map.study.dragging{cursor:grabbing}svg#map.study g:not(.dim){cursor:pointer}#map path{fill:none;stroke-width:7;stroke-linejoin:round;stroke-linecap:round;transition:opacity .25s}#map g{transition:opacity .25s}#map circle{fill:var(--surface);stroke:var(--fg);stroke-width:2.2;transform-box:fill-box;transform-origin:center;transition:transform .25s cubic-bezier(.34,1.56,.64,1),fill .2s,stroke .2s}#map text{display:none;font-size:12px;font-weight:500;fill:var(--fg);stroke:var(--surface);stroke-width:4px;paint-order:stroke;pointer-events:none}#map .known text,#map.study g:not(.dim) text,#map .anchor text{display:block}#map .anchor circle{fill:var(--fg);stroke:var(--surface);stroke-width:2;transform:scale(1.25)}#map .target circle{fill:var(--target-color,var(--target));stroke:var(--fg);stroke-width:2.5;transform:scale(1.85);transform-box:fill-box;transform-origin:center}
+#themeMode svg.active{display:block}
+.btn-icon svg{width:16px;height:16px;min-width:0;min-height:0;flex-shrink:0;display:block}.btn-icon:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--target);outline-offset:2px}
+.map-card{position:relative;background:var(--surface);border:1px solid var(--bd);border-radius:7px;overflow:hidden;box-shadow:var(--shadow)}svg#map{width:100%;height:44vh;min-height:270px;max-height:480px;display:block;user-select:none;-webkit-user-select:none}svg#map.study{cursor:grab;touch-action:none}svg#map.study.dragging{cursor:grabbing}svg#map.study g:not(.dim){cursor:pointer}#map path{fill:none;stroke-width:7;stroke-linejoin:round;stroke-linecap:round;transition:opacity .25s}#map g{transition:opacity .25s}#map circle{fill:var(--surface);stroke:var(--fg);stroke-width:2.2;transform-box:fill-box;transform-origin:center;transition:transform .25s cubic-bezier(.34,1.56,.64,1),fill .2s,stroke .2s}#map text{display:none;font-size:12px;font-weight:500;fill:var(--fg);stroke:var(--surface);stroke-width:4px;paint-order:stroke;pointer-events:none}#map .known text,#map.study g:not(.dim) text,#map .anchor text{display:block}#map .anchor circle{fill:var(--fg);stroke:var(--surface);stroke-width:2;transform:scale(1.25)}#map .target circle{fill:var(--target-color,var(--target));stroke:var(--fg);stroke-width:2.5;transform:scale(1.85);transform-box:fill-box;transform-origin:center}
 #map.pulse .target circle{animation:pulse 1.5s ease-in-out infinite}
+
 @keyframes pulse{
   0%,100%{transform:scale(1.85);opacity:1}
   50%{transform:scale(2.2);opacity:.7}
@@ -147,23 +207,24 @@
         <button id="studyToggle" class="btn-icon" type="button" aria-pressed="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
             <span id="t-study-btn">Study mode</span>
-            <button id="themeMode" class="btn-icon" type="button" aria-label="Toggle color mode">
+        </button>
+        <button id="themeMode" class="btn-icon" type="button" aria-label="Toggle color mode">
             <svg id="iconAuto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="active"><circle cx="12" cy="12" r="9"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
             <svg id="iconLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
             <svg id="iconDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            </button>
-        </button><button id="openSettings" class="btn-icon" type="button" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path></svg><span id="t-settings">Settings</span></button></div></header><div class="map-card"><div class="map-badge"><span class="badge-dot" id="bdot"></span><span id="btext">All lines</span></div><svg id="map" role="img" aria-label="Schematic metro map. The orange dot is the target station."></svg><div class="map-zoom" id="zoomControls" hidden><button type="button" id="zoomIn" aria-label="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out">−</button><button type="button" id="zoomReset" aria-label="Reset map view">⌖</button></div><div class="progress-track"><div class="progress-fill" id="pbar"></div></div></div><section class="dock" aria-label="Quiz controls"><div id="msg" aria-live="polite"></div><div id="opts"></div><form id="f"><input id="in" autocomplete="off" aria-label="Station name" placeholder="Type station name…"><button class="btn-primary" id="t-check">Check</button></form><div class="dock-footer"><div class="dock-actions"><button id="hint" class="btn-sec" type="button">Hint</button><button id="skip" class="btn-sec" type="button">I don’t know</button></div><button id="next" class="btn-primary" type="button">Next question →</button><button id="newRound" class="btn-primary" type="button" hidden>New 10-question round</button></div></section></main><div class="backdrop" id="backdrop"></div><aside class="drawer" id="drawer" aria-label="Quiz settings" aria-hidden="true"><div class="drawer-head"><h2 id="t-drawer-title">Settings</h2><button id="closeSettings" class="btn-sec" type="button" aria-label="Close settings">Close</button></div><div class="drawer-body"><div class="field"><div class="field-title" id="t-lang">Language</div><div class="lang-group" role="group" aria-label="Language"><button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button><button class="lang-btn" type="button" data-lang="es" aria-pressed="false">ES</button><button class="lang-btn" type="button" data-lang="de" aria-pressed="false">DE</button></div></div><div class="field"><div class="field-title" id="t-lines">Lines</div><div class="row" id="chips"><button data-act="chip" data-v="all" class="chip" aria-pressed="true" style="--c:var(--ink);--t:var(--card)">All lines</button><button data-act="chip" data-v="1" class="chip" aria-pressed="false" style="--c:#d9261c;--t:#fff">1</button><button data-act="chip" data-v="2" class="chip" aria-pressed="false" style="--c:#f5b800;--t:#17202d">2</button><button data-act="chip" data-v="3" class="chip" aria-pressed="false" style="--c:#8a5a33;--t:#fff">3</button><button data-act="chip" data-v="4" class="chip" aria-pressed="false" style="--c:#23408e;--t:#fff">4</button><button data-act="chip" data-v="4A" class="chip" aria-pressed="false" style="--c:#38a9dc;--t:#17202d">4A</button><button data-act="chip" data-v="5" class="chip" aria-pressed="false" style="--c:#078a45;--t:#fff">5</button><button data-act="chip" data-v="6" class="chip" aria-pressed="false" style="--c:#7b3f98;--t:#fff">6</button></div></div>
+        </button>
+        <button id="openSettings" class="btn-icon" type="button" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path></svg><span id="t-settings">Settings</span></button></div></header><div class="map-card"><div class="map-badge"><span class="badge-dot" id="bdot"></span><span id="btext">All lines</span></div><svg id="map" role="img" aria-label="Schematic metro map. The orange dot is the target station."></svg><div class="map-zoom" id="zoomControls" hidden><button type="button" id="zoomIn" aria-label="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out">−</button><button type="button" id="zoomReset" aria-label="Reset map view">⌖</button></div><div class="progress-track"><div class="progress-fill" id="pbar"></div></div></div><section class="dock" aria-label="Quiz controls"><div id="msg" aria-live="polite"></div><div id="opts"></div><form id="f"><input id="in" autocomplete="off" aria-label="Station name" placeholder="Type station name…"><button class="btn-primary" id="t-check">Check</button></form><div class="dock-footer"><div class="dock-actions"><button id="hint" class="btn-sec" type="button">Hint</button><button id="skip" class="btn-sec" type="button">I don’t know</button></div><button id="next" class="btn-primary" type="button">Next question →</button><button id="newRound" class="btn-primary" type="button" hidden>New 10-question round</button></div></section></main><div class="backdrop" id="backdrop"></div><aside class="drawer" id="drawer" aria-label="Quiz settings" aria-hidden="true"><div class="drawer-head"><h2 id="t-drawer-title">Settings</h2><button id="closeSettings" class="btn-sec" type="button" aria-label="Close settings">Close</button></div><div class="drawer-body"><div class="field"><div class="field-title" id="t-lang">Language</div><div class="lang-group" role="group" aria-label="Language"><button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button><button class="lang-btn" type="button" data-lang="es" aria-pressed="false">ES</button><button class="lang-btn" type="button" data-lang="de" aria-pressed="false">DE</button></div></div><div class="field"><div class="field-title" id="t-lines">Lines</div><div class="row" id="chips"><button data-act="chip" data-v="all" class="chip" aria-pressed="true" style="--c:var(--ink);--t:var(--card)">All lines</button><button data-act="chip" data-v="1" class="chip" aria-pressed="false" style="--c:#d9261c;--t:#fff">1</button><button data-act="chip" data-v="2" class="chip" aria-pressed="false" style="--c:#f5b800;--t:#17202d">2</button><button data-act="chip" data-v="3" class="chip" aria-pressed="false" style="--c:#8a5a33;--t:#fff">3</button><button data-act="chip" data-v="4" class="chip" aria-pressed="false" style="--c:#23408e;--t:#fff">4</button><button data-act="chip" data-v="4A" class="chip" aria-pressed="false" style="--c:#38a9dc;--t:#17202d">4A</button><button data-act="chip" data-v="5" class="chip" aria-pressed="false" style="--c:#078a45;--t:#fff">5</button><button data-act="chip" data-v="6" class="chip" aria-pressed="false" style="--c:#7b3f98;--t:#fff">6</button></div></div>
 <div class="field">
     <label for="md" id="t-mode">Mode</label><select id="md"><option value="pick" selected>Multiple choice</option><option value="type">Type the name</option><option value="study">Study mode</option></select></div><div class="field"><label for="qt" id="t-qtypes">Question types</label><select id="qt"><option value="mix">Mix (next, previous &amp; in-between)</option><option value="next">Next station only</option><option value="prev">Previous station only</option><option value="between" selected>In-between station only</option></select></div><div class="field"><label for="hs" id="t-hintstyle">Hint style</label><select id="hs"><option value="adj">Next &amp; previous stations</option><option value="near" selected>Nearby stations on map</option><option value="stretch">Wider line stretch (3 stops out)</option><option value="letter">First letter clue (text only)</option></select>
         <div class="field-title" id="t-targetcolor">Target color</div>
   <div class="row" id="colorChips">
-    <button data-act="color" data-v="#fff" class="chip" aria-pressed="true"><span class="color-dot" style="background:#fff;border:1px solid var(--bd)"></span></button>
+    <button data-act="color" data-v="#ffffff" class="chip" aria-pressed="true"><span class="color-dot" style="background:#fff;border:1px solid var(--bd)"></span></button>
     <button data-act="color" data-v="#ff7a00" class="chip" aria-pressed="false"><span class="color-dot" style="background:#ff7a00"></span></button>
     <button data-act="color" data-v="#d9261c" class="chip" aria-pressed="false"><span class="color-dot" style="background:#d9261c"></span></button>
     <button data-act="color" data-v="#078a45" class="chip" aria-pressed="false"><span class="color-dot" style="background:#078a45"></span></button>
     <button data-act="color" data-v="#23408e" class="chip" aria-pressed="false"><span class="color-dot" style="background:#23408e"></span></button>
     <button data-act="color" data-v="#7b3f98" class="chip" aria-pressed="false"><span class="color-dot" style="background:#7b3f98"></span></button>
-    <button data-act="color" data-v="#000" class="chip" aria-pressed="false"><span class="color-dot" style="background:#000"></span></button>
+    <button data-act="color" data-v="#000000" class="chip" aria-pressed="false"><span class="color-dot" style="background:#000"></span></button>
   </div>
 </div>
 <div class="field">
@@ -179,6 +240,13 @@
     <span class="swatch-bg" id="defaultSwatchBg" style="background:#f4f1ea">
         <span class="swatch-surface" id="defaultSwatchSurface" style="background:#fffdf9">
         <span class="swatch-accent" style="background:#d9261c"></span>
+        </span>
+    </span>
+    </button>
+    <button data-act="theme" data-v="clay" class="theme-swatch" aria-pressed="false" aria-label="Clay theme">
+    <span class="swatch-bg" style="background:#e9eef7">
+        <span class="swatch-surface" style="background:#f4f7fc">
+        <span class="swatch-accent" style="background:#6366f1"></span>
         </span>
     </span>
     </button>
@@ -276,13 +344,6 @@ function applyColorMode(){
   // Update aria-label
   const labels={auto:'Color mode: auto (follows system). Click to force light.',light:'Color mode: light. Click to force dark.',dark:'Color mode: dark. Click to follow system.'};
   $('themeMode').setAttribute('aria-label',labels[colorMode]);
-  // Update default theme swatch to reflect current mode
-const isDark=colorMode==='dark'||(colorMode==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);
-$('defaultSwatchBg').style.background=isDark?'#121417':'#f4f1ea';
-$('defaultSwatchSurface').style.background=isDark?'#1a1d22':'#fffdf9';
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{
-  if(colorMode==='auto')applyColorMode();
-});
 }
 const isStudy=()=>$("md").value==="study";
 function setView(v){view=v.slice();svg.setAttribute("viewBox",view.join(" "));}
