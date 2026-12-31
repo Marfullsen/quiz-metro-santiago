@@ -23,7 +23,7 @@
   --no-bg: light-dark(#fce8eb, #3d1b22);
   --shadow: 0 10px 30px light-dark(rgb(23 26 31 / .08), rgb(0 0 0 / .35));
 }
-:root[data-theme-name="clay"], .theme-swatch[data-v="clay"] {
+:root[data-theme-name="indigo"], .theme-swatch[data-v="indigo"] {
   --bg: light-dark(#e9eef7, #171b26);
   --surface: light-dark(#f4f7fc, #222838);
   --surface-2: light-dark(#e0e7ff, #2d3450);
@@ -243,7 +243,7 @@
         </span>
     </span>
     </button>
-    <button data-act="theme" data-v="clay" class="theme-swatch" aria-pressed="false" aria-label="Clay theme">
+    <button data-act="theme" data-v="indigo" class="theme-swatch" aria-pressed="false" aria-label="Indigo theme">
     <span class="swatch-bg" style="background:#e9eef7">
         <span class="swatch-surface" style="background:#f4f7fc">
         <span class="swatch-accent" style="background:#6366f1"></span>
@@ -296,7 +296,7 @@ const I18N={
 const ROUND_SIZE=10,FULL_VIEW=[0,0,1540,1360];
 const $=id=>document.getElementById(id),P={},S={},G={},svg=$("map");
 let paths="",dots="";
-let currentTheme=localStorage.getItem('theme')||'default';
+let currentTheme=localStorage.getItem('theme')||'indigo';
 let colorMode=localStorage.getItem('colorMode')||'auto';
 let targetColor=localStorage.getItem('targetColor')||'#ff7a00';
 let pulseEnabled=localStorage.getItem('pulseEnabled')!=='false';
