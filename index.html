@@ -138,7 +138,13 @@
 }
     *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-padding-top:env(safe-area-inset-top,0px)}
     body{margin:0;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));font:15px/1.45 "Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;background-image: url("./images/metro-pattern.png");}
-    main{max-width:920px;margin:0 auto;display:grid;gap:14px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.04em}h1{margin:0;font-size:18px;font-weight:750;letter-spacing:-.02em}.sub{font-size:12px;color:var(--muted);font-weight:500}.header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lang-group{display:inline-flex;align-items:center;width:fit-content;padding:2px;border-radius:999px;background:var(--bg);border:1px solid var(--bd)}.lang-btn{font:inherit;font-size:12px;font-weight:700;padding:5px 12px;border:none;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}.lang-btn[aria-pressed="true"]{background:var(--fg);color:var(--bg)}#score{font-size:13px;font-weight:650;color:var(--muted);background:var(--surface);border:1px solid var(--bd);padding:6px 12px;border-radius:999px;font-variant-numeric:tabular-nums}.btn-icon{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:650;padding:7px 12px;border:1px solid var(--bd);border-radius:999px;background:var(--surface);color:var(--fg);cursor:pointer;transition:background .15s,border-color .15s,color .15s}.btn-icon:hover{background:var(--surface-2)}.btn-icon[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}#themeMode svg{display:none}
+    main{max-width:920px;margin:0 auto;display:grid;gap:14px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px}
+    .brand-mark{
+      width:30px;height:30px;border-radius:9px;
+      color:#fff;display:grid;
+      place-items:center;font-weight:800;font-size:15px;letter-spacing:-.04em
+    }
+    h1{margin:0;font-size:18px;font-weight:750;letter-spacing:-.02em}.sub{font-size:12px;color:var(--muted);font-weight:500}.header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lang-group{display:inline-flex;align-items:center;width:fit-content;padding:2px;border-radius:999px;background:var(--bg);border:1px solid var(--bd)}.lang-btn{font:inherit;font-size:12px;font-weight:700;padding:5px 12px;border:none;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}.lang-btn[aria-pressed="true"]{background:var(--fg);color:var(--bg)}#score{font-size:13px;font-weight:650;color:var(--muted);background:var(--surface);border:1px solid var(--bd);padding:6px 12px;border-radius:999px;font-variant-numeric:tabular-nums}.btn-icon{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:650;padding:7px 12px;border:1px solid var(--bd);border-radius:999px;background:var(--surface);color:var(--fg);cursor:pointer;transition:background .15s,border-color .15s,color .15s}.btn-icon:hover{background:var(--surface-2)}.btn-icon[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}#themeMode svg{display:none}
 #themeMode svg.active{display:block}
 .btn-icon svg{width:16px;height:16px;min-width:0;min-height:0;flex-shrink:0;display:block}.btn-icon:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--target);outline-offset:2px}
 .map-card{position:relative;background:var(--surface);border:1px solid var(--bd);border-radius:7px;overflow:hidden;box-shadow:var(--shadow)}svg#map{width:100%;height:44vh;min-height:270px;max-height:480px;display:block;user-select:none;-webkit-user-select:none}svg#map.study{cursor:grab;touch-action:none}svg#map.study.dragging{cursor:grabbing}svg#map.study g:not(.dim){cursor:pointer}#map path{fill:none;stroke-width:7;stroke-linejoin:round;stroke-linecap:round;transition:opacity .25s}#map g{transition:opacity .25s}#map circle{fill:var(--surface);stroke:var(--fg);stroke-width:2.2;transform-box:fill-box;transform-origin:center;transition:transform .25s cubic-bezier(.34,1.56,.64,1),fill .2s,stroke .2s}#map text{display:none;font-size:12px;font-weight:500;fill:var(--fg);stroke:var(--surface);stroke-width:4px;paint-order:stroke;pointer-events:none}#map .known text,#map.study g:not(.dim) text,#map .anchor text{display:block}#map .anchor circle{fill:var(--fg);stroke:var(--surface);stroke-width:2;transform:scale(1.25)}#map .target circle{fill:var(--target-color,var(--target));stroke:var(--fg);stroke-width:2.5;transform:scale(1.85);transform-box:fill-box;transform-origin:center}
@@ -204,8 +210,34 @@
   height:8px;
   border-radius:50%;
 }
+#splash{width:min(440px,92vw);max-height:90vh;overflow:auto;border:none;border-radius:1.75rem;padding:24px;background:var(--surface);color:var(--fg);box-shadow:var(--shadow)}
+#splash[open]{display:grid;gap:16px}
+#splash::backdrop{background:rgb(12 15 20 / .6)}
+#splash h2,#splash p,#splash dd{margin:0}
+#splash dl{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;margin:0;align-items:center}
+#splash kbd{font:700 12px ui-monospace,monospace;padding:4px 8px;border-radius:7px;background:var(--surface-2);box-shadow:var(--raise)}
+#splash{padding:36px 32px;text-align:center}
+#splash .field{justify-items:center}
+#splash .row{justify-content:center}
+#splash .lang-group{justify-self:center;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px;border-radius:1.25rem}
+#splash .lang-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px}
+#splash .lang-btn svg{width:24px;height:16px;border-radius:3px;box-shadow:0 0 0 1px rgb(0 0 0 / .15)}
+#splash dl{text-align:left}
+#splash > svg{justify-self:center;width:56px;height:56px}
+#sp-start{justify-self:center;min-width:180px}
+@media(max-width:420px){#splash{padding:28px 18px}}
 </style>
-</head><body><main><header><div class="brand"><div class="brand-mark" aria-hidden="true">M</div><div><h1 id="t-title">Santiago Metro</h1><div class="sub" id="t-sub">10-question round · Next, previous &amp; in-between</div></div></div>
+</head><body><main><header>
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">  
+      <ellipse cx="15" cy="15" rx="13" ry="10" stroke="#d0ccc0" stroke-width="2.5"/>
+      <polygon points="7.5,10 10,15 7.5,20 5,15" fill="#d22b34" stroke="#d22b34" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="15,10 17.5,15 15,20 12.5,15" fill="#d22b34" stroke="#d22b34" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="22.5,10 25,15 22.5,20 20,15" fill="#d22b34" stroke="#d22b34" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div><h1 id="t-title">Santiago Metro</h1><div class="sub" id="t-sub">10-question round · Next, previous &amp; in-between</div></div></div>
     <div class="header-right">
         <span id="score" aria-live="polite"></span>
         <button id="studyToggle" class="btn-icon" type="button" aria-pressed="false">
@@ -217,7 +249,14 @@
             <svg id="iconLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
             <svg id="iconDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <button id="openSettings" class="btn-icon" type="button" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path></svg><span id="t-settings">Settings</span></button></div></header><div class="map-card"><div class="map-badge"><span class="badge-dot" id="bdot"></span><span id="btext">All lines</span></div><svg id="map" role="img" aria-label="Schematic metro map. The orange dot is the target station."></svg><div class="map-zoom" id="zoomControls" hidden><button type="button" id="zoomIn" aria-label="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out">−</button><button type="button" id="zoomReset" aria-label="Reset map view">⌖</button></div><div class="progress-track"><div class="progress-fill" id="pbar"></div></div></div><section class="dock" aria-label="Quiz controls"><div id="msg" aria-live="polite"></div><div id="opts"></div><form id="f"><input id="in" autocomplete="off" aria-label="Station name" placeholder="Type station name…"><button class="btn-primary" id="t-check">Check</button></form><div class="dock-footer"><div class="dock-actions"><button id="hint" class="btn-sec" type="button">Hint</button><button id="skip" class="btn-sec" type="button">I don’t know</button></div><button id="next" class="btn-primary" type="button">Next question →</button><button id="newRound" class="btn-primary" type="button" hidden>New 10-question round</button></div></section></main><div class="backdrop" id="backdrop"></div><aside inert class="drawer" id="drawer" aria-label="Quiz settings" aria-hidden="true"><div class="drawer-head"><h2 id="t-drawer-title">Settings</h2><button id="closeSettings" class="btn-sec" type="button" aria-label="Close settings">Close</button></div><div class="drawer-body"><div class="field"><div class="field-title" id="t-lang">Language</div><div class="lang-group" role="group" aria-label="Language"><button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button><button class="lang-btn" type="button" data-lang="es" aria-pressed="false">ES</button><button class="lang-btn" type="button" data-lang="de" aria-pressed="false">DE</button></div></div><div class="field"><div class="field-title" id="t-lines">Lines</div><div class="row" id="chips"><button data-act="chip" data-v="all" class="chip" aria-pressed="true" style="--c:var(--ink);--t:var(--card)">All lines</button><button data-act="chip" data-v="1" class="chip" aria-pressed="false" style="--c:#d9261c;--t:#fff">1</button><button data-act="chip" data-v="2" class="chip" aria-pressed="false" style="--c:#f5b800;--t:#17202d">2</button><button data-act="chip" data-v="3" class="chip" aria-pressed="false" style="--c:#8a5a33;--t:#fff">3</button><button data-act="chip" data-v="4" class="chip" aria-pressed="false" style="--c:#23408e;--t:#fff">4</button><button data-act="chip" data-v="4A" class="chip" aria-pressed="false" style="--c:#38a9dc;--t:#17202d">4A</button><button data-act="chip" data-v="5" class="chip" aria-pressed="false" style="--c:#078a45;--t:#fff">5</button><button data-act="chip" data-v="6" class="chip" aria-pressed="false" style="--c:#7b3f98;--t:#fff">6</button></div></div>
+        <button id="openSettings" class="btn-icon" type="button" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path></svg><span id="t-settings">Settings</span></button></div></header><div class="map-card"><div class="map-badge"><span class="badge-dot" id="bdot"></span><span id="btext">All lines</span></div><svg id="map" role="img" aria-label="Schematic metro map. The orange dot is the target station."></svg><div class="map-zoom" id="zoomControls" hidden><button type="button" id="zoomIn" aria-label="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out">−</button><button type="button" id="zoomReset" aria-label="Reset map view">⌖</button></div><div class="progress-track"><div class="progress-fill" id="pbar"></div></div></div><section class="dock" aria-label="Quiz controls"><div id="msg" aria-live="polite"></div><div id="opts"></div><form id="f"><input id="in" autocomplete="off" aria-label="Station name" placeholder="Type station name…"><button class="btn-primary" id="t-check">Check</button></form><div class="dock-footer"><div class="dock-actions"><button id="hint" class="btn-sec" type="button">Hint</button><button id="skip" class="btn-sec" type="button">I don’t know</button></div><button id="next" class="btn-primary" type="button">Next question →</button><button id="newRound" class="btn-primary" type="button" hidden>New 10-question round</button></div></section></main><div class="backdrop" id="backdrop"></div><aside inert class="drawer" id="drawer" aria-label="Quiz settings" aria-hidden="true"><div class="drawer-head"><h2 id="t-drawer-title">Settings</h2><button id="closeSettings" class="btn-sec" type="button" aria-label="Close settings">Close</button></div><div class="drawer-body"><div class="field"><div class="field-title" id="t-lang">Language</div>
+          <div class="lang-group" role="group" aria-labelledby="sp-lang">
+            <button class="lang-btn" type="button" data-lang="en">EN</button>
+            <button class="lang-btn" type="button" data-lang="es">ES</button>
+            <button class="lang-btn" type="button" data-lang="de">DE</button>
+          </div>
+        </div>
+          <div class="field"><div class="field-title" id="t-lines">Lines</div><div class="row" id="chips"><button data-act="chip" data-v="all" class="chip" aria-pressed="true" style="--c:var(--ink);--t:var(--card)">All lines</button><button data-act="chip" data-v="1" class="chip" aria-pressed="false" style="--c:#d9261c;--t:#fff">1</button><button data-act="chip" data-v="2" class="chip" aria-pressed="false" style="--c:#f5b800;--t:#17202d">2</button><button data-act="chip" data-v="3" class="chip" aria-pressed="false" style="--c:#8a5a33;--t:#fff">3</button><button data-act="chip" data-v="4" class="chip" aria-pressed="false" style="--c:#23408e;--t:#fff">4</button><button data-act="chip" data-v="4A" class="chip" aria-pressed="false" style="--c:#38a9dc;--t:#17202d">4A</button><button data-act="chip" data-v="5" class="chip" aria-pressed="false" style="--c:#078a45;--t:#fff">5</button><button data-act="chip" data-v="6" class="chip" aria-pressed="false" style="--c:#7b3f98;--t:#fff">6</button></div></div>
 <div class="field">
     <label for="md" id="t-mode">Mode</label><select id="md"><option value="pick" selected>Multiple choice</option><option value="type">Type the name</option><option value="study">Study mode</option></select></div><div class="field"><label for="qt" id="t-qtypes">Question types</label><select id="qt"><option value="mix">Mix (next, previous &amp; in-between)</option><option value="next">Next station only</option><option value="prev">Previous station only</option><option value="between" selected>In-between station only</option></select></div>
     <div class="field"><label for="rp" id="t-repeat">Repetition</label><select id="rp"><option value="fixed" selected>Fixed questions</option><option value="once">Repeat missed once</option><option value="learn">Repeat until learnt</option></select></div>
@@ -294,17 +333,273 @@
     </button>
   </div>
 </div>
-</div><div class="drawer-foot"><button id="restart" class="btn-primary" type="button">Start new round</button></div></aside><script>
+</div><div class="drawer-foot"><button id="restart" class="btn-primary" type="button">Start new round</button></div></aside>
+<dialog id="splash" aria-labelledby="sp-title">
+  <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">  
+      <ellipse cx="15" cy="15" rx="13" ry="10" stroke="#d0ccc0" stroke-width="2.5"/>
+      <polygon points="7.5,10 10,15 7.5,20 5,15" fill="#d22b34" stroke="#d22b34" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="15,10 17.5,15 15,20 12.5,15" fill="#d22b34" stroke="#d22b34" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="22.5,10 25,15 22.5,20 20,15" fill="#d22b34" stroke="#d22b34" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+  <h2 id="sp-title"></h2>
+  <p id="sp-intro"></p>
+  <div class="field">
+    <div class="field-title" id="sp-lang"></div>
+    <div class="lang-group" role="group" aria-labelledby="sp-lang">
+      <button class="lang-btn" type="button" data-lang="en" lang="en">
+        <svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#c8102e" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>
+        English
+      </button>
+      <button class="lang-btn" type="button" data-lang="es" lang="es">
+        <svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#fff" d="M0 0h60v20H0z"/><path fill="#d52b1e" d="M0 20h60v20H0z"/><path fill="#0039a6" d="M0 0h20v20H0z"/><path fill="#fff" d="M10 4.5l1.3 3.9h4.1l-3.3 2.5 1.3 4-3.4-2.4-3.4 2.4 1.3-4-3.3-2.5h4.1z"/></svg>
+        Español
+      </button>
+      <button class="lang-btn" type="button" data-lang="de" lang="de">
+        <svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#000" d="M0 0h60v14H0z"/><path fill="#d00" d="M0 13h60v14H0z"/><path fill="#ffce00" d="M0 27h60v13H0z"/></svg>
+        Deutsch
+      </button>
+    </div>
+  </div>
+  <div class="field"><div class="field-title" id="sp-theme"></div><div class="row" id="splashThemes"></div></div>
+  <div class="field">
+    <div class="field-title" id="sp-keys"></div>
+    <dl>
+      <dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></dt><dd></dd>
+      <dt><kbd>Enter</kbd> <kbd>Space</kbd></dt><dd></dd>
+    </dl>
+  </div>
+  <button class="btn-primary" type="button" id="sp-start" autofocus></button>
+</dialog>
+<script>
   const store={
   get(k){try{return localStorage.getItem(k)}catch{return null}},
   set(k,v){try{localStorage.setItem(k,v)}catch{}}
 };
 const L=[["1","#d9261c","San Pablo@200,500;Neptuno;Pajaritos;Las Rejas;Ecuador;San Alberto Hurtado;Universidad de Santiago;Estación Central;Unión Latinoamericana;República;Los Héroes@600,500;La Moneda;Universidad de Chile@700,500;Santa Lucía;Universidad Católica;Baquedano@850,500;Salvador;Manuel Montt;Pedro de Valdivia;Los Leones@1050,500;Tobalaba@1110,500;El Golf;Alcántara;Escuela Militar;Manquehue;Hernando de Magallanes;Los Dominicos@1450,500"],["2","#f5b800","Vespucio Norte@600,80;Zapadores;Dorsal;Einstein;Cementerios;Cerro Blanco;Patronato;Puente Cal y Canto@600,350;Santa Ana@600,430;Los Héroes;Toesca;Parque O'Higgins;Rondizzoni;Franklin@600,660;El Llano;San Miguel;Lo Vial;Departamental;Ciudad del Niño;Lo Ovalle;El Parrón;La Cisterna@600,980;El Bosque;Observatorio;Copa Lo Martínez;Hospital El Pino@600,1140"],["3","#8a5a33","Plaza Quilicura@360,80;Lo Cruzat;Ferrocarril;Los Libertadores@480,140;Cardenal Caro;Vivaceta;Conchalí;Plaza Chacabuco;Hospitales;Puente Cal y Canto;Plaza de Armas@700,430;Universidad de Chile;Parque Almagro@700,545;Matta@750,600;Irarrázaval@850,600;Monseñor Eyzaguirre;Ñuñoa@950,600;Chile España;Villa Frei;Plaza Egaña@1160,660;Fernando Castillo Velasco@1270,660"],["4","#23408e","Tobalaba;Cristóbal Colón;Francisco Bilbao;Príncipe de Gales;Simón Bolívar;Plaza Egaña;Los Orientales;Grecia;Los Presidentes;Quilín;Las Torres;Macul;Vicuña Mackenna@1160,900;Vicente Valdés@1160,950;Rojas Magallanes;Trinidad;San José de la Estrella;Los Quillayes;Elisa Correa;Hospital Sótero del Río;Protectora de la Infancia;Las Mercedes;Plaza de Puente Alto@1160,1310"],["5","#078a45","Plaza de Maipú@80,860;Santiago Bueras;Del Sol;Monte Tabor;Las Parcelas;Laguna Sur;Barrancas;Pudahuel@80,580;San Pablo;Lo Prado@260,430;Blanqueado;Gruta de Lourdes;Quinta Normal;Cumming;Santa Ana;Plaza de Armas;Bellas Artes@775,430;Baquedano;Parque Bustamante;Santa Isabel;Irarrázaval;Ñuble@850,660;Rodrigo de Araya;Carlos Valdovinos;Camino Agrícola;San Joaquín;Pedrero;Mirador;Bellavista de La Florida;Vicente Valdés"],["6","#7b3f98","Cerrillos@300,780;Lo Valledor@360,720;Presidente Pedro Aguirre Cerda@450,660;Franklin;Bío Bío;Ñuble;Estadio Nacional;Ñuñoa;Inés de Suárez;Los Leones"],["4A","#38a9dc","La Cisterna;San Ramón;Santa Rosa;La Granja;Santa Julia@1040,980;Vicuña Mackenna"]];
-const I18N={
-    en:{theme:"Theme",title:"Santiago Metro",sub:"10-question round · Next, previous & in-between",settings:"Settings",studyBtn:"Study mode",exitStudy:"Exit study",close:"Close",lang:"Language",lines:"Lines",allLines:"All lines",linePrefix:"Line",mode:"Mode",pick:"Multiple choice",type:"Type the name",study:"Study mode",qtypes:"Question types",mix:"Mix (next, previous & in-between)",nextOnly:"Next station only",prevOnly:"Previous station only",betweenOnly:"In-between station only",hintstyle:"Hint style",adjHint:"Surrounding stations",nearHint:"Nearby stations on map",stretchHint:"Wider line stretch (3 stops out)",letterHint:"First letter clue (text only)",placeholder:"Type station name…",check:"Check",hint:"Hint",skip:"I don’t know",nextQ:"Next question →",newRound:"New 10-question round",restart:"Start new round",pillNext:"Next station",pillPrev:"Previous station",pillBetween:"In-between",pillStudy:"Study map",pillDone:"Round complete",qNext:q=>`Next station after ${q.ref}?`,qPrev:q=>`Previous station before ${q.ref}?`,qBetween:q=>`Which station is between ${q.a} and ${q.b}?`,qDir:q=>`Line ${q.line} · heading toward ${q.dir}`,qLine:q=>`Line ${q.line}`,studyHint:"Drag to pan, scroll to zoom, or tap any station to inspect.",correct:"Correct",notQuite:"Not quite",lineFmt:arr=>`${arr.length>1?"Lines":"Line"} ${new Intl.ListFormat("en",{type:"conjunction"}).format(arr)}`,cardStatus:(c,t)=>`Card ${c} / ${t}`,scoreStatus:(o,tr,q,t)=>`${q}/${t}`,studyDone:t=>`Finished all ${t} study cards.`,quizDone:(o,t)=>`Round complete — ${o} of ${t} correct.`,doneSub:"Start a new round or switch lines in Settings.",perf:"Perfect run!",good:"Solid knowledge of the network.",retry:"Try another round or switch hint styles in Settings.",letterClue:(ch,len,line)=>`Starts with "${ch}" · ${len} characters · Line ${line}`,targetColor:"Target color",pulse:"Pulse effect",pulseEnabled:"Enabled",pulseDisabled:"Disabled",},
-    es:{theme:"Tema",title:"Metro de Santiago",sub:"Ronda de 10 preguntas · Siguiente, anterior e intermedia",settings:"Ajustes",studyBtn:"Estudio",exitStudy:"Salir estudio",close:"Cerrar",lang:"Idioma",lines:"Líneas",allLines:"Todas las líneas",linePrefix:"Línea",mode:"Modo",pick:"Alternativas",type:"Escribir nombre",study:"Modo estudio",qtypes:"Tipos de pregunta",mix:"Mezcla (siguiente, anterior e intermedia)",nextOnly:"Solo estación siguiente",prevOnly:"Solo estación anterior",betweenOnly:"Solo estación intermedia",hintstyle:"Tipo de pista",adjHint:"Estaciones alrededor",nearHint:"Estaciones cercanas en el mapa",stretchHint:"Tramo más amplio (3 paradas)",letterHint:"Letra inicial (solo texto)",placeholder:"Escribe el nombre de la estación…",check:"Comprobar",hint:"Pista",skip:"No lo sé",nextQ:"Siguiente pregunta →",newRound:"Nueva ronda de 10",restart:"Iniciar nueva ronda",pillNext:"Siguiente",pillPrev:"Anterior",pillBetween:"Intermedia",pillStudy:"Mapa estudio",pillDone:"Ronda completa",qNext:q=>`¿Siguiente estación después de ${q.ref}?`,qPrev:q=>`¿Estación anterior a ${q.ref}?`,qBetween:q=>`¿Qué estación está entre ${q.a} y ${q.b}?`,qDir:q=>`Línea ${q.line} · hacia ${q.dir}`,qLine:q=>`Línea ${q.line}`,studyHint:"Arrastra para mover, usa la rueda para zoom o toca una estación.",correct:"Correcto",notQuite:"Casi",lineFmt:arr=>`${arr.length>1?"Líneas":"Línea"} ${new Intl.ListFormat("es",{type:"conjunction"}).format(arr)}`,cardStatus:(c,t)=>`Tarjeta ${c} / ${t}`,scoreStatus:(o,tr,q,t)=>`${q}/${t}`,studyDone:t=>`Completaste las ${t} tarjetas de estudio.`,quizDone:(o,t)=>`Ronda completa — ${o} de ${t} correctas.`,doneSub:"Inicia una nueva ronda o cambia de línea en Ajustes.",perf:"¡Ronda perfecta!",good:"Muy buen dominio de la red.",retry:"Prueba otra ronda o cambia las pistas en Ajustes.",letterClue:(ch,len,line)=>`Empieza con "${ch}" · ${len} caracteres · Línea ${line}`,targetColor:"Color del objetivo",pulse:"Efecto de pulso",pulseEnabled:"Activado",pulseDisabled:"Desactivado",},
-    de:{theme:"Thema",title:"Metro Santiago",sub:"10er-Runde · Nächste, vorherige & Zwischenstation",settings:"Einstellungen",studyBtn:"Lernmodus",exitStudy:"Beenden",close:"Schließen",lang:"Sprache",lines:"Linien",allLines:"Alle Linien",linePrefix:"Linie",mode:"Modus",pick:"Multiple Choice",type:"Name eintippen",study:"Lernmodus",qtypes:"Fragetypen",mix:"Mix (nächste, vorherige & dazwischen)",nextOnly:"Nur nächste Station",prevOnly:"Nur vorherige Station",betweenOnly:"Nur Zwischenstation",hintstyle:"Hinweisstil",adjHint:"Umliegende Stationen",nearHint:"Nahe Stationen auf der Karte",stretchHint:"Breiterer Abschnitt (3 Halte)",letterHint:"Anfangsbuchstabe (nur Text)",placeholder:"Stationsnamen eingeben…",check:"Prüfen",hint:"Hinweis",skip:"Weiß nicht",nextQ:"Nächste Frage →",newRound:"Neue 10er-Runde",restart:"Neue Runde starten",pillNext:"Nächste",pillPrev:"Vorherige",pillBetween:"Dazwischen",pillStudy:"Lernkarte",pillDone:"Runde beendet",qNext:q=>`Nächste Station nach ${q.ref}?`,qPrev:q=>`Vorherige Station vor ${q.ref}?`,qBetween:q=>`Welche Station liegt zwischen ${q.a} und ${q.b}?`,qDir:q=>`Linie ${q.line} · Richtung ${q.dir}`,qLine:q=>`Linie ${q.line}`,studyHint:"Ziehen zum Verschieben, scrollen zum Zoomen oder Station antippen.",correct:"Richtig",notQuite:"Nicht ganz",lineFmt:arr=>`${arr.length>1?"Linien":"Linie"} ${new Intl.ListFormat("de",{type:"conjunction"}).format(arr)}`,cardStatus:(c,t)=>`Karte ${c} / ${t}`,scoreStatus:(o,tr,q,t)=>`${q}/${t}`,studyDone:t=>`Alle ${t} Lernkarten abgeschlossen.`,quizDone:(o,t)=>`Runde beendet — ${o} von ${t} richtig.`,doneSub:"Starte eine neue Runde oder wähle in den Einstellungen andere Linien.",perf:"Perfekte Runde!",good:"Gute Netzkenntnis.",retry:"Starte eine neue Runde oder ändere den Hinweisstil.",letterClue:(ch,len,line)=>`Beginnt mit „${ch}“ · ${len} Zeichen · Linie ${line}`,targetColor:"Zielfarbe",pulse:"Pulseffekt",pulseEnabled:"Aktiviert",pulseDisabled:"Deaktiviert",}
-  };
+const I18N = {
+  en: {
+    theme: "Theme",
+    title: "Santiago Metro",
+    sub: "Get to know the subway stations!",
+    settings: "Settings",
+    studyBtn: "Study mode",
+    exitStudy: "Exit study",
+    close: "Close",
+    lang: "Language",
+    lines: "Lines",
+    allLines: "All lines",
+    linePrefix: "Line",
+    mode: "Mode",
+    pick: "Multiple choice",
+    type: "Type the name",
+    study: "Study mode",
+    qtypes: "Question types",
+    mix: "Mix (next, previous & in-between)",
+    nextOnly: "Next station only",
+    prevOnly: "Previous station only",
+    betweenOnly: "In-between station only",
+    hintstyle: "Hint style",
+    adjHint: "Surrounding stations",
+    nearHint: "Nearby stations on map",
+    stretchHint: "Wider line stretch (3 stops out)",
+    letterHint: "First letter clue (text only)",
+    placeholder: "Type station name…",
+    check: "Check",
+    hint: "Hint",
+    skip: "I don’t know",
+    nextQ: "Next question →",
+    newRound: "New round",
+    restart: "Start new round",
+    pillNext: "Next station",
+    pillPrev: "Previous station",
+    pillBetween: "In-between",
+    pillStudy: "Study map",
+    pillDone: "Round complete",
+    qNext: q => `Next station after ${q.ref}?`,
+    qPrev: q => `Previous station before ${q.ref}?`,
+    qBetween: q => `Which station is between ${q.a} and ${q.b}?`,
+    qDir: q => `Line ${q.line} · heading toward ${q.dir}`,
+    qLine: q => `Line ${q.line}`,
+    studyHint: "Drag to pan, scroll to zoom, or tap any station to inspect.",
+    correct: "Correct",
+    notQuite: "Not quite",
+    lineFmt: arr => `${arr.length > 1 ? "Lines" : "Line"} ${new Intl.ListFormat("en", { type: "conjunction" }).format(arr)}`,
+    cardStatus: (c, t) => `Card ${c} / ${t}`,
+    scoreStatus: (o, tr, q, t) => `${q}/${t}`,
+    studyDone: t => `Finished all ${t} study cards.`,
+    quizDone: (o, t) => `Round complete — ${o} of ${t} correct.`,
+    doneSub: "Start a new round or switch lines in Settings.",
+    perf: "Perfect run!",
+    good: "Solid knowledge of the network.",
+    retry: "Try another round or switch hint styles in Settings.",
+    letterClue: (ch, len, line) => `Starts with "${ch}" · ${len} characters · Line ${line}`,
+    targetColor: "Target color",
+    pulse: "Pulse effect",
+    pulseEnabled: "Enabled",
+    pulseDisabled: "Disabled",
+    repeat: "Repetition",
+    fixed: "Fixed questions",
+    once: "Repeat missed once",
+    learn: "Repeat until learnt",
+    amount: "Number of questions",
+    all: "All available",
+    sp_title: "Welcome to the Santiago Metro quiz",
+    sp_intro: "Learn the order of Santiago Metro stations.",
+    sp_lang: "Language",
+    sp_theme: "Theme",
+    sp_keys: "Keyboard keys",
+    sp_start: "Start",
+    sp_help: ["Choose an answer", "Next question"]
+  },
+  es: {
+    theme: "Tema",
+    title: "Metro de Santiago",
+    sub: "¡Aprende las estaciones del metro!",
+    settings: "Ajustes",
+    studyBtn: "Estudio",
+    exitStudy: "Salir estudio",
+    close: "Cerrar",
+    lang: "Idioma",
+    lines: "Líneas",
+    allLines: "Todas las líneas",
+    linePrefix: "Línea",
+    mode: "Modo",
+    pick: "Alternativas",
+    type: "Escribir nombre",
+    study: "Modo estudio",
+    qtypes: "Tipos de pregunta",
+    mix: "Mezcla (siguiente, anterior e intermedia)",
+    nextOnly: "Solo estación siguiente",
+    prevOnly: "Solo estación anterior",
+    betweenOnly: "Solo estación intermedia",
+    hintstyle: "Tipo de pista",
+    adjHint: "Estaciones alrededor",
+    nearHint: "Estaciones cercanas en el mapa",
+    stretchHint: "Tramo más amplio (3 paradas)",
+    letterHint: "Letra inicial (solo texto)",
+    placeholder: "Escribe el nombre de la estación…",
+    check: "Comprobar",
+    hint: "Pista",
+    skip: "No lo sé",
+    nextQ: "Siguiente pregunta →",
+    newRound: "Nueva ronda",
+    restart: "Iniciar nueva ronda",
+    pillNext: "Siguiente",
+    pillPrev: "Anterior",
+    pillBetween: "Intermedia",
+    pillStudy: "Mapa estudio",
+    pillDone: "Ronda completa",
+    qNext: q => `¿Siguiente estación después de ${q.ref}?`,
+    qPrev: q => `¿Estación anterior a ${q.ref}?`,
+    qBetween: q => `¿Qué estación está entre ${q.a} y ${q.b}?`,
+    qDir: q => `Línea ${q.line} · hacia ${q.dir}`,
+    qLine: q => `Línea ${q.line}`,
+    studyHint: "Arrastra para mover, usa la rueda para zoom o toca una estación.",
+    correct: "Correcto",
+    notQuite: "Casi",
+    lineFmt: arr => `${arr.length > 1 ? "Líneas" : "Línea"} ${new Intl.ListFormat("es", { type: "conjunction" }).format(arr)}`,
+    cardStatus: (c, t) => `Tarjeta ${c} / ${t}`,
+    scoreStatus: (o, tr, q, t) => `${q}/${t}`,
+    studyDone: t => `Completaste las ${t} tarjetas de estudio.`,
+    quizDone: (o, t) => `Ronda completa — ${o} de ${t} correctas.`,
+    doneSub: "Inicia una nueva ronda o cambia de línea en Ajustes.",
+    perf: "¡Ronda perfecta!",
+    good: "Muy buen dominio de la red.",
+    retry: "Prueba otra ronda o cambia las pistas en Ajustes.",
+    letterClue: (ch, len, line) => `Empieza con "${ch}" · ${len} caracteres · Línea ${line}`,
+    targetColor: "Color del objetivo",
+    pulse: "Efecto de pulso",
+    pulseEnabled: "Activado",
+    pulseDisabled: "Desactivado",
+    repeat: "Repetición",
+    fixed: "Preguntas fijas",
+    once: "Repetir falladas una vez",
+    learn: "Repetir hasta aprender",
+    amount: "Número de preguntas",
+    all: "Todas las disponibles",
+    sp_title: "Bienvenido al quiz del Metro de Santiago",
+    sp_intro: "Aprende el orden de las estaciones del Metro de Santiago.",
+    sp_lang: "Idioma",
+    sp_theme: "Tema",
+    sp_keys: "Teclas",
+    sp_start: "Comenzar",
+    sp_help: ["Elegir respuesta", "Siguiente pregunta"]
+  },
+  de: {
+    theme: "Thema",
+    title: "Metro Santiago",
+    sub: "Lerne die U-Bahn-Stationen kennen!",
+    settings: "Einstellungen",
+    studyBtn: "Lernmodus",
+    exitStudy: "Beenden",
+    close: "Schließen",
+    lang: "Sprache",
+    lines: "Linien",
+    allLines: "Alle Linien",
+    linePrefix: "Linie",
+    mode: "Modus",
+    pick: "Multiple Choice",
+    type: "Name eintippen",
+    study: "Lernmodus",
+    qtypes: "Fragetypen",
+    mix: "Mix (nächste, vorherige & dazwischen)",
+    nextOnly: "Nur nächste Station",
+    prevOnly: "Nur vorherige Station",
+    betweenOnly: "Nur Zwischenstation",
+    hintstyle: "Hinweisstil",
+    adjHint: "Umliegende Stationen",
+    nearHint: "Nahe Stationen auf der Karte",
+    stretchHint: "Breiterer Abschnitt (3 Halte)",
+    letterHint: "Anfangsbuchstabe (nur Text)",
+    placeholder: "Stationsnamen eingeben…",
+    check: "Prüfen",
+    hint: "Hinweis",
+    skip: "Weiß nicht",
+    nextQ: "Nächste Frage →",
+    newRound: "Neue Runde",
+    restart: "Neue Runde starten",
+    pillNext: "Nächste",
+    pillPrev: "Vorherige",
+    pillBetween: "Dazwischen",
+    pillStudy: "Lernkarte",
+    pillDone: "Runde beendet",
+    qNext: q => `Nächste Station nach ${q.ref}?`,
+    qPrev: q => `Vorherige Station vor ${q.ref}?`,
+    qBetween: q => `Welche Station liegt zwischen ${q.a} und ${q.b}?`,
+    qDir: q => `Linie ${q.line} · Richtung ${q.dir}`,
+    qLine: q => `Linie ${q.line}`,
+    studyHint: "Ziehen zum Verschieben, scrollen zum Zoomen oder Station antippen.",
+    correct: "Richtig",
+    notQuite: "Nicht ganz",
+    lineFmt: arr => `${arr.length > 1 ? "Linien" : "Linie"} ${new Intl.ListFormat("de", { type: "conjunction" }).format(arr)}`,
+    cardStatus: (c, t) => `Karte ${c} / ${t}`,
+    scoreStatus: (o, tr, q, t) => `${q}/${t}`,
+    studyDone: t => `Alle ${t} Lernkarten abgeschlossen.`,
+    quizDone: (o, t) => `Runde beendet — ${o} von ${t} richtig.`,
+    doneSub: "Starte eine neue Runde oder wähle in den Einstellungen andere Linien.",
+    perf: "Perfekte Runde!",
+    good: "Gute Netzkenntnis.",
+    retry: "Starte eine neue Runde oder ändere den Hinweisstil.",
+    letterClue: (ch, len, line) => `Beginnt mit „${ch}“ · ${len} Zeichen · Linie ${line}`,
+    targetColor: "Zielfarbe",
+    pulse: "Pulseffekt",
+    pulseEnabled: "Aktiviert",
+    pulseDisabled: "Deaktiviert",
+    repeat: "Wiederholung",
+    fixed: "Feste Fragenzahl",
+    once: "Fehler einmal wiederholen",
+    learn: "Wiederholen bis gelernt",
+    amount: "Anzahl der Fragen",
+    all: "Alle verfügbaren",
+    sp_title: "Willkommen zum Metro-Quiz von Santiago",
+    sp_intro: "Lerne die Reihenfolge der Stationen der Metro Santiago.",
+    sp_lang: "Sprache",
+    sp_theme: "Thema",
+    sp_keys: "Tasten",
+    sp_start: "Starten",
+    sp_help: ["Antwort wählen","Nächste Frage"]
+  }
+};
 const A11Y={
   en:{map:"Metro map. The highlighted dot is the target station.",zoomIn:"Zoom in",zoomOut:"Zoom out",zoomReset:"Reset map view",station:"Station name",controls:"Quiz controls",panel:"Quiz settings",
     colors:["White","Orange","Red","Green","Blue","Purple","Black"],themes:["Default","Indigo","Midnight","Forest","Sunset","Ocean","Mono"],modes:{auto:"Color mode: automatic",light:"Color mode: light",dark:"Color mode: dark"}},
@@ -313,9 +608,11 @@ const A11Y={
   de:{map:"Metroplan. Der markierte Punkt ist die gesuchte Station.",zoomIn:"Vergrößern",zoomOut:"Verkleinern",zoomReset:"Ansicht zurücksetzen",station:"Stationsname",controls:"Quizsteuerung",panel:"Einstellungen",
     colors:["Weiß","Orange","Rot","Grün","Blau","Violett","Schwarz"],themes:["Standard","Indigo","Mitternacht","Wald","Sonnenuntergang","Ozean","Mono"],modes:{auto:"Farbmodus: automatisch",light:"Farbmodus: hell",dark:"Farbmodus: dunkel"}}
 };
-Object.assign(I18N.en,{sub:"Next, previous & in-between",newRound:"New round",repeat:"Repetition",fixed:"Fixed questions",once:"Repeat missed once",learn:"Repeat until learnt",amount:"Number of questions",all:"All available"});
-Object.assign(I18N.es,{sub:"Siguiente, anterior e intermedia",newRound:"Nueva ronda",repeat:"Repetición",fixed:"Preguntas fijas",once:"Repetir falladas una vez",learn:"Repetir hasta aprender",amount:"Número de preguntas",all:"Todas las disponibles"});
-Object.assign(I18N.de,{sub:"Nächste, vorherige & Zwischenstation",newRound:"Neue Runde",repeat:"Wiederholung",fixed:"Feste Fragenzahl",once:"Fehler einmal wiederholen",learn:"Wiederholen bis gelernt",amount:"Anzahl der Fragen",all:"Alle verfügbaren"});
+function applySplash(){
+  const t=T();
+  ["title","intro","lang","theme","keys","start"].forEach(k=>$("sp-"+k).textContent=t["sp_"+k]);
+  document.querySelectorAll("#splash dd").forEach((d,i)=>d.textContent=t.sp_help[i]);
+}
 function applyA11y(){
   const a=A11Y[lang],label=(el,text)=>el.setAttribute("aria-label",text);
   label(svg,a.map);
@@ -325,7 +622,7 @@ function applyA11y(){
   label($("drawer"),a.panel);
   label(document.querySelector(".lang-group"),T().lang);
   document.querySelectorAll("#colorChips .chip").forEach((b,i)=>label(b,a.colors[i]));
-  document.querySelectorAll("#themeChips button").forEach((b,i)=>label(b,a.themes[i]));
+  document.querySelectorAll(".theme-swatch").forEach((b,i)=>label(b,a.themes[i%a.themes.length]));
   document.querySelectorAll('#chips .chip:not([data-v="all"])').forEach(b=>label(b,`${T().linePrefix} ${b.dataset.v}`));
   applyColorMode();
 }
@@ -340,7 +637,7 @@ for(const l of L){const a=l[2]=l[2].split(";").map(t=>{const[n,c]=t.split("@");i
 for(const[id,,a]of L)a.forEach((n,j)=>{if(S[n])return S[n].push(id);S[n]=[id];const p=P[a[j-1]||n],q=P[a[j+1]||n],h=Math.abs(q[0]-p[0])>Math.abs(q[1]-p[1]);const t=h?'x="10" y="-5" transform="rotate(-45)"':id=="2"?'x="-13" y="4" text-anchor="end"':'x="13" y="4"';dots+=`<g data-n="${n}" transform="translate(${P[n]})"><circle r="6"/><text ${t}>${n}</text></g>`;});
 svg.innerHTML=paths+dots;
 svg.querySelectorAll("g").forEach(g=>G[g.dataset.n]=g);
-let lang="en",activeLine="all",lastQuizMode="pick";
+let lang=store.get('lang')||"en",activeLine="all",lastQuizMode="pick";
 let view=FULL_VIEW.slice(),raf,timer,hintTimer,queue=[],cur=null,answered=false,ok=0,tries=0,qIndex=0,roundLen=ROUND_SIZE,lastRight=false,introTimers=[];
 const T=()=>I18N[lang];
 const updateQuizState=()=>{
@@ -362,7 +659,7 @@ function applyTheme(){
   }else{
     document.documentElement.setAttribute('data-theme-name',currentTheme);
   }
-  document.querySelectorAll('#themeChips .theme-swatch').forEach(c=>{
+  document.querySelectorAll('.theme-swatch').forEach(c=>{
     c.setAttribute('aria-pressed',String(c.dataset.v===currentTheme));
   });
 }
@@ -380,6 +677,13 @@ function applyColorMode(){
   $('iconDark').classList.toggle('active',colorMode==='dark');
   // Update aria-label
   $('themeMode').setAttribute('aria-label',A11Y[lang].modes[colorMode]);
+  $("splashThemes").innerHTML=$("themeChips").innerHTML;
+  $("splashThemes").querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));
+  $("splashThemes").onclick=$("themeChips").onclick;
+  $("sp-start").onclick=()=>$("splash").close();
+  $("splash").onclose=()=>{
+    //store.set('seenSplash','1');start()
+  };
 }
 const isStudy=()=>$("md").value==="study";
 function setView(v){view=v.slice();svg.setAttribute("viewBox",view.join(" "));}
@@ -429,7 +733,7 @@ window.addEventListener("resize",()=>!isStudy()&&cur&&fly(cur.target,true));
 const stops=id=>L.find(l=>l[0]===id)[2];
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 const norm=t=>t.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/universidad/g,"u").replace(/presidente |puente /g,"").replace(/[^a-z0-9]/g,"");
-function applyLang(){const t=T();document.documentElement.lang=lang;$("t-title").textContent=t.title;$("t-sub").textContent=t.sub;$("t-settings").textContent=t.settings;$("t-study-btn").textContent=isStudy()?t.exitStudy:t.studyBtn;$("t-drawer-title").textContent=t.settings;$("closeSettings").textContent=t.close;$("closeSettings").setAttribute("aria-label",t.close);$("t-lang").textContent=t.lang;$("t-lines").textContent=t.lines;$("chips").querySelector('[data-v="all"]').textContent=t.allLines;$("t-mode").textContent=t.mode;$("md").options[0].textContent=t.pick;$("md").options[1].textContent=t.type;$("md").options[2].textContent=t.study;$("t-qtypes").textContent=t.qtypes;$("qt").options[0].textContent=t.mix;$("qt").options[1].textContent=t.nextOnly;$("qt").options[2].textContent=t.prevOnly;$("qt").options[3].textContent=t.betweenOnly;$("t-hintstyle").textContent=t.hintstyle;$("hs").options[0].textContent=t.adjHint;$("hs").options[1].textContent=t.nearHint;$("hs").options[2].textContent=t.stretchHint;$("hs").options[3].textContent=t.letterHint;$("t-targetcolor").textContent=t.targetColor;$("t-pulse").textContent=t.pulse;$("pulseToggle").textContent=pulseEnabled?t.pulseEnabled:t.pulseDisabled;$("in").placeholder=t.placeholder;$("t-check").textContent=t.check;$("hint").textContent=t.hint;$("skip").textContent=t.skip;$("next").textContent=t.nextQ;$("newRound").textContent=t.newRound;$("restart").textContent=t.restart;document.querySelectorAll(".lang-btn").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));updateBadge(activeLine);status();renderPromptText();$("t-theme").textContent=t.theme;$("t-repeat").textContent=t.repeat;["fixed","once","learn"].forEach((k,i)=>$("rp").options[i].textContent=t[k]);$("t-amount").textContent=t.amount;$("qn").options[3].textContent=t.all;applyA11y();}
+function applyLang(){const t=T();document.documentElement.lang=lang;$("t-title").textContent=t.title;$("t-sub").textContent=t.sub;$("t-settings").textContent=t.settings;$("t-study-btn").textContent=isStudy()?t.exitStudy:t.studyBtn;$("t-drawer-title").textContent=t.settings;$("closeSettings").textContent=t.close;$("closeSettings").setAttribute("aria-label",t.close);$("t-lang").textContent=t.lang;$("t-lines").textContent=t.lines;$("chips").querySelector('[data-v="all"]').textContent=t.allLines;$("t-mode").textContent=t.mode;$("md").options[0].textContent=t.pick;$("md").options[1].textContent=t.type;$("md").options[2].textContent=t.study;$("t-qtypes").textContent=t.qtypes;$("qt").options[0].textContent=t.mix;$("qt").options[1].textContent=t.nextOnly;$("qt").options[2].textContent=t.prevOnly;$("qt").options[3].textContent=t.betweenOnly;$("t-hintstyle").textContent=t.hintstyle;$("hs").options[0].textContent=t.adjHint;$("hs").options[1].textContent=t.nearHint;$("hs").options[2].textContent=t.stretchHint;$("hs").options[3].textContent=t.letterHint;$("t-targetcolor").textContent=t.targetColor;$("t-pulse").textContent=t.pulse;$("pulseToggle").textContent=pulseEnabled?t.pulseEnabled:t.pulseDisabled;$("in").placeholder=t.placeholder;$("t-check").textContent=t.check;$("hint").textContent=t.hint;$("skip").textContent=t.skip;$("next").textContent=t.nextQ;$("newRound").textContent=t.newRound;$("restart").textContent=t.restart;document.querySelectorAll(".lang-btn").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));updateBadge(activeLine);status();renderPromptText();$("t-theme").textContent=t.theme;applySplash();$("t-repeat").textContent=t.repeat;["fixed","once","learn"].forEach((k,i)=>$("rp").options[i].textContent=t[k]);$("t-amount").textContent=t.amount;$("qn").options[3].textContent=t.all;applyA11y();}
 function buildQuestions(lineFilter,qType){const lines=lineFilter==="all"?L:L.filter(l=>l[0]===lineFilter);const types=qType==="mix"?["next","prev","between"]:[qType];const pool=[];for(const[id,,arr]of lines){const first=arr[0],last=arr[arr.length-1];for(let i=0;i<arr.length;i++){if(types.includes("next")&&i<arr.length-1)pool.push({kind:"next",line:id,target:arr[i+1],anchors:[arr[i]],ref:arr[i],dir:last});if(types.includes("prev")&&i>0)pool.push({kind:"prev",line:id,target:arr[i-1],anchors:[arr[i]],ref:arr[i],dir:first});if(types.includes("between")&&i>0&&i<arr.length-1)pool.push({kind:"between",line:id,target:arr[i],anchors:[arr[i-1],arr[i+1]],a:arr[i-1],b:arr[i+1]});}}const n=$("qn").value;return shuffle(pool).slice(0,n==="all"?pool.length:+n);}
 function updateBadge(id){
   const t=T();
@@ -448,9 +752,13 @@ function renderPromptText(){
   if(answered){
     const right=lastRight;
     $("msg").innerHTML=`<span class="${right?"ok-tag":"no-tag"}">${right?t.correct:t.notQuite}</span> — ${cur.target}<span class="detail">${t.lineFmt(S[cur.target])}</span>`;}else{$("msg").innerHTML=`${qt.title}<span class="detail">${qt.sub}</span>`;}}
-function start(){
+function start(showSplash = false){
   const study=isStudy();if(!study)lastQuizMode=$("md").value;$("studyToggle").setAttribute("aria-pressed",String(study));$("t-study-btn").textContent=study?T().exitStudy:T().studyBtn;$("zoomControls").hidden=!study;svg.classList.toggle("study",study);updateBadge(activeLine);for(const n in S)G[n].classList.toggle("dim",activeLine!=="all"&&!S[n].includes(activeLine));svg.querySelectorAll("path").forEach(p=>p.classList.toggle("dim",activeLine!=="all"&&p.dataset.l!==activeLine));clearTimeout(timer);hideHints();
-  clearMapClasses();clearIntro();if(study){cur=null;answered=false;$("opts").innerHTML="";$("f").hidden=$("skip").hidden=$("hint").hidden=$("next").hidden=$("newRound").hidden=true;$("pbar").style.width="100%";status();renderPromptText();resetStudyView();return;}queue=buildQuestions(activeLine,$("qt").value);roundLen=queue.length;ok=tries=qIndex=0;cur=null;answered=false;$("newRound").hidden=true;updateQuizState();ask();}
+  clearMapClasses();clearIntro();if(study){cur=null;answered=false;$("opts").innerHTML="";$("f").hidden=$("skip").hidden=$("hint").hidden=$("next").hidden=$("newRound").hidden=true;$("pbar").style.width="100%";status();renderPromptText();resetStudyView();return;}queue=buildQuestions(activeLine,$("qt").value);roundLen=queue.length;ok=tries=qIndex=0;cur=null;answered=false;$("newRound").hidden=true;updateQuizState();ask();
+  if (showSplash === true) {
+    $("splash").showModal();
+  }
+}
 function hideHints(){clearTimeout(hintTimer);for(const n in G)G[n].classList.remove("hint")}
 function showHint(){if(!cur||answered||isStudy())return;hideHints();const style=$("hs").value,arr=stops(cur.line),idx=arr.indexOf(cur.target);if(style==="letter"){const note=document.createElement("span");note.className="hint-note";note.textContent=T().letterClue(cur.target[0],cur.target.length,cur.line);const old=$("msg").querySelector(".hint-note");if(old)old.remove();$("msg").append(note);return;}if(style==="adj"){const d=cur.kind==="between"?2:1;[arr[idx-d],arr[idx+d]].filter(Boolean).forEach(n=>G[n].classList.add("hint"));}else if(style==="stretch"){for(let d=-3;d<=3;d++){const n=arr[idx+d];if(n&&n!==cur.target)G[n].classList.add("hint")}}else for(const n in S)if(n!==cur.target&&Math.hypot(P[n][0]-P[cur.target][0],P[n][1]-P[cur.target][1])<150)G[n].classList.add("hint");hintTimer=setTimeout(hideHints,6000);}
 function distractors(q){
@@ -514,12 +822,12 @@ $('themeMode').onclick=()=>{
 $("openSettings").onclick=()=>setDrawer(true);
 $("closeSettings").onclick=$("backdrop").onclick=()=>setDrawer(false);
 $("studyToggle").onclick=()=>{$("md").value=isStudy()?lastQuizMode:"study";start();};
-document.querySelectorAll(".lang-btn").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;applyLang()});
+document.querySelectorAll(".lang-btn").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;store.set('lang',lang);applyLang()});
 $("chips").onclick=e=>{const btn=e.target.closest('button[data-act="chip"]');if(!btn)return;activeLine=btn.dataset.v;$("chips").querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c===btn)));start();};
 document.addEventListener("keydown",e=>{
   const open=$("drawer").classList.contains("open");
   if(e.key==="Escape"&&open){setDrawer(false);return}
-  if(open||e.ctrlKey||e.metaKey||e.altKey||["INPUT","SELECT"].includes(e.target.tagName))return;
+  if(open||$("splash").open||e.ctrlKey||e.metaKey||e.altKey||["INPUT","SELECT"].includes(e.target.tagName))return;
   const k=e.key.toLowerCase();
   if((k==="enter"||k===" ")&&e.target.closest("button"))return;
   if(["1","2","3","4"].includes(k)&&$("opts").children[k-1]&&!answered)$("opts").children[k-1].click();
@@ -559,5 +867,5 @@ applyTheme();
 applyLang();
 applyTargetSettings();
 setView(FULL_VIEW);
-start();
+start(true);
 </script></body></html>
