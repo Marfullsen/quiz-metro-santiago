@@ -226,6 +226,11 @@
 #splash > svg{justify-self:center;width:56px;height:56px}
 #sp-start{justify-self:center;min-width:180px}
 @media(max-width:420px){#splash{padding:28px 18px}}
+:root #msg .detail{
+  margin-left:.5rem;
+  background:var(--line,light-dark(#fef08a,#4a3f0a));
+  color:var(--line-text,light-dark(#854d0e,#fde68a));
+}
 </style>
 </head><body><main><header>
   <div class="brand">
@@ -712,6 +717,7 @@ function endDrag(e){
   svg.classList.remove("dragging");
   if(e.type!=="pointerup"||moved||!isStudy()||!station||station.classList.contains("dim"))return;
   const name=station.dataset.n;
+  paintLine(S[name].includes(activeLine)?activeLine:S[name][0]);
   clearMapClasses();
   station.classList.add("target");
   $("msg").innerHTML=`${name}<span class="detail">${T().lineFmt(S[name])}</span>`;
@@ -735,10 +741,16 @@ const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1])
 const norm=t=>t.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/universidad/g,"u").replace(/presidente |puente /g,"").replace(/[^a-z0-9]/g,"");
 function applyLang(){const t=T();document.documentElement.lang=lang;$("t-title").textContent=t.title;$("t-sub").textContent=t.sub;$("t-settings").textContent=t.settings;$("t-study-btn").textContent=isStudy()?t.exitStudy:t.studyBtn;$("t-drawer-title").textContent=t.settings;$("closeSettings").textContent=t.close;$("closeSettings").setAttribute("aria-label",t.close);$("t-lang").textContent=t.lang;$("t-lines").textContent=t.lines;$("chips").querySelector('[data-v="all"]').textContent=t.allLines;$("t-mode").textContent=t.mode;$("md").options[0].textContent=t.pick;$("md").options[1].textContent=t.type;$("md").options[2].textContent=t.study;$("t-qtypes").textContent=t.qtypes;$("qt").options[0].textContent=t.mix;$("qt").options[1].textContent=t.nextOnly;$("qt").options[2].textContent=t.prevOnly;$("qt").options[3].textContent=t.betweenOnly;$("t-hintstyle").textContent=t.hintstyle;$("hs").options[0].textContent=t.adjHint;$("hs").options[1].textContent=t.nearHint;$("hs").options[2].textContent=t.stretchHint;$("hs").options[3].textContent=t.letterHint;$("t-targetcolor").textContent=t.targetColor;$("t-pulse").textContent=t.pulse;$("pulseToggle").textContent=pulseEnabled?t.pulseEnabled:t.pulseDisabled;$("in").placeholder=t.placeholder;$("t-check").textContent=t.check;$("hint").textContent=t.hint;$("skip").textContent=t.skip;$("next").textContent=t.nextQ;$("newRound").textContent=t.newRound;$("restart").textContent=t.restart;document.querySelectorAll(".lang-btn").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));updateBadge(activeLine);status();renderPromptText();$("t-theme").textContent=t.theme;applySplash();$("t-repeat").textContent=t.repeat;["fixed","once","learn"].forEach((k,i)=>$("rp").options[i].textContent=t[k]);$("t-amount").textContent=t.amount;$("qn").options[3].textContent=t.all;applyA11y();}
 function buildQuestions(lineFilter,qType){const lines=lineFilter==="all"?L:L.filter(l=>l[0]===lineFilter);const types=qType==="mix"?["next","prev","between"]:[qType];const pool=[];for(const[id,,arr]of lines){const first=arr[0],last=arr[arr.length-1];for(let i=0;i<arr.length;i++){if(types.includes("next")&&i<arr.length-1)pool.push({kind:"next",line:id,target:arr[i+1],anchors:[arr[i]],ref:arr[i],dir:last});if(types.includes("prev")&&i>0)pool.push({kind:"prev",line:id,target:arr[i-1],anchors:[arr[i]],ref:arr[i],dir:first});if(types.includes("between")&&i>0&&i<arr.length-1)pool.push({kind:"between",line:id,target:arr[i],anchors:[arr[i-1],arr[i+1]],a:arr[i-1],b:arr[i+1]});}}const n=$("qn").value;return shuffle(pool).slice(0,n==="all"?pool.length:+n);}
+function paintLine(id){
+  const line=L.find(l=>l[0]===id),style=$("msg").style;
+  style.setProperty("--line",line?line[1]:"");
+  style.setProperty("--line-text",line?(id==="2"||id==="4A"?"#17202d":"#fff"):"");
+}
 function updateBadge(id){
   const t=T();
   const effectiveId=(!isStudy()&&cur)?cur.line:id;
   const line=L.find(l=>l[0]===effectiveId);
+  paintLine(effectiveId);
   $("bdot").style.background=line?line[1]:"var(--accent)";
   $("btext").textContent=line?`${t.linePrefix} ${line[0]}`:t.allLines;
 }
