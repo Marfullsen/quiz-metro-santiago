@@ -210,7 +210,7 @@
   height:8px;
   border-radius:50%;
 }
-#splash{width:min(440px,92vw);max-height:90vh;overflow:auto;border:none;border-radius:1.75rem;padding:24px;background:var(--surface);color:var(--fg);box-shadow:var(--shadow)}
+#splash{max-height:90vh;overflow:auto;border:none;border-radius:1.75rem;padding:24px;background:var(--surface);color:var(--fg);box-shadow:var(--shadow)}
 #splash[open]{display:grid;gap:16px}
 #splash::backdrop{background:rgb(12 15 20 / .6)}
 #splash h2,#splash p,#splash dd{margin:0}
@@ -223,8 +223,12 @@
 #splash .lang-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px}
 #splash .lang-btn svg{width:24px;height:16px;border-radius:3px;box-shadow:0 0 0 1px rgb(0 0 0 / .15)}
 #splash dl{text-align:left}
-#splash > svg{justify-self:center;width:56px;height:56px}
-#sp-start{justify-self:center;min-width:180px}
+#splash .sp-head{display:grid;justify-items:center;gap:4px}
+#splash .sp-head svg{width:56px;height:56px}
+#sp-start{justify-self:center;min-width:180px;margin-top: 5px;}
+@media (max-width:600px), (max-height:500px){
+  #splash .field:has(> dl){display:none}
+}
 @media(max-width:420px){#splash{padding:28px 18px}}
 :root #msg .detail{
   margin-left:.5rem;
@@ -340,14 +344,16 @@
 </div>
 </div><div class="drawer-foot"><button id="restart" class="btn-primary" type="button">Start new round</button></div></aside>
 <dialog id="splash" aria-labelledby="sp-title">
-  <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">  
-      <ellipse cx="15" cy="15" rx="13" ry="10" stroke="#d0ccc0" stroke-width="2.5"/>
-      <polygon points="7.5,10 10,15 7.5,20 5,15" fill="#d22b34" stroke="#d22b34" stroke-width="2" stroke-linejoin="round"/>
-      <polygon points="15,10 17.5,15 15,20 12.5,15" fill="#d22b34" stroke="#d22b34" stroke-width="2" stroke-linejoin="round"/>
-      <polygon points="22.5,10 25,15 22.5,20 20,15" fill="#d22b34" stroke="#d22b34" stroke-width="2" stroke-linejoin="round"/>
-    </svg>
-  <h2 id="sp-title"></h2>
-  <p id="sp-intro"></p>
+  <div class="sp-head">
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+        <ellipse cx="15" cy="15" rx="13" ry="10" stroke="#d0ccc0" stroke-width="2.5"/>
+        <polygon points="7.5,10 10,15 7.5,20 5,15" fill="#d22b34" stroke="#d22b34" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="15,10 17.5,15 15,20 12.5,15" fill="#d22b34" stroke="#d22b34" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="22.5,10 25,15 22.5,20 20,15" fill="#d22b34" stroke="#d22b34" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+    <h2 id="sp-title"></h2>
+    <p id="sp-intro"></p>
+  </div>
   <div class="field">
     <div class="field-title" id="sp-lang"></div>
     <div class="lang-group" role="group" aria-labelledby="sp-lang">
