@@ -91,7 +91,6 @@
 
 /* ===== Parts that had fixed colors ===== */
 :root .brand-mark { color: var(--on-accent); }
-:root button.ok .key, :root button.no .key { color: var(--surface); }
 .theme-swatch .swatch-bg { background: var(--bg) !important; }
 .theme-swatch .swatch-surface { background: var(--surface) !important; }
 .theme-swatch .swatch-accent { background: var(--accent) !important; }
@@ -148,7 +147,13 @@
 @keyframes pulse{
   0%,100%{transform:scale(1.85);opacity:1}
   50%{transform:scale(2.2);opacity:.7}
-}#map .dim{opacity:.14}#map .hint text{display:block;font-style:italic;font-weight:700}#map text{transition:opacity .4s ease}
+}
+#map.show-all .target text{display:none}
+@media (prefers-reduced-motion:reduce){
+  #map.pulse .target circle{animation:none}
+  *{transition:none!important}
+}
+#map .dim{opacity:.14}#map .hint text{display:block;font-style:italic;font-weight:700}#map text{transition:opacity .4s ease}
 #map.show-all text{display:block;opacity:1}
 #map.fading-out text{opacity:0}#map .hint.dim{opacity:1}.map-badge{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--bd);font-size:12px;font-weight:700;pointer-events:none}.badge-dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}.map-zoom{position:absolute;right:12px;bottom:14px;display:flex;flex-direction:column;gap:4px}.map-zoom button{width:32px;height:32px;border-radius:9px;border:1px solid var(--bd);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--fg);font:inherit;font-size:16px;font-weight:700;display:grid;place-items:center;cursor:pointer;line-height:1}.map-zoom button:hover{background:var(--surface-2)}.progress-track{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--surface-2)}.progress-fill{height:100%;width:0%;background:var(--target);transition:width .35s ease}.dock{background:var(--surface);border:1px solid var(--bd);border-radius:7px;padding:18px;box-shadow:var(--shadow);display:grid;gap:14px}#msg{font-size:17px;font-weight:650;letter-spacing:-.01em}#msg .detail{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:3px}#msg .hint-note{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:8px;background:var(--surface-2);font-size:12px;font-weight:600;color:var(--fg)}#msg .ok-tag{color:var(--ok)}#msg .no-tag{color:var(--no)}#opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){
   #opts{grid-template-columns:1fr}
@@ -212,7 +217,7 @@
             <svg id="iconLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
             <svg id="iconDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <button id="openSettings" class="btn-icon" type="button" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path></svg><span id="t-settings">Settings</span></button></div></header><div class="map-card"><div class="map-badge"><span class="badge-dot" id="bdot"></span><span id="btext">All lines</span></div><svg id="map" role="img" aria-label="Schematic metro map. The orange dot is the target station."></svg><div class="map-zoom" id="zoomControls" hidden><button type="button" id="zoomIn" aria-label="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out">−</button><button type="button" id="zoomReset" aria-label="Reset map view">⌖</button></div><div class="progress-track"><div class="progress-fill" id="pbar"></div></div></div><section class="dock" aria-label="Quiz controls"><div id="msg" aria-live="polite"></div><div id="opts"></div><form id="f"><input id="in" autocomplete="off" aria-label="Station name" placeholder="Type station name…"><button class="btn-primary" id="t-check">Check</button></form><div class="dock-footer"><div class="dock-actions"><button id="hint" class="btn-sec" type="button">Hint</button><button id="skip" class="btn-sec" type="button">I don’t know</button></div><button id="next" class="btn-primary" type="button">Next question →</button><button id="newRound" class="btn-primary" type="button" hidden>New 10-question round</button></div></section></main><div class="backdrop" id="backdrop"></div><aside class="drawer" id="drawer" aria-label="Quiz settings" aria-hidden="true"><div class="drawer-head"><h2 id="t-drawer-title">Settings</h2><button id="closeSettings" class="btn-sec" type="button" aria-label="Close settings">Close</button></div><div class="drawer-body"><div class="field"><div class="field-title" id="t-lang">Language</div><div class="lang-group" role="group" aria-label="Language"><button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button><button class="lang-btn" type="button" data-lang="es" aria-pressed="false">ES</button><button class="lang-btn" type="button" data-lang="de" aria-pressed="false">DE</button></div></div><div class="field"><div class="field-title" id="t-lines">Lines</div><div class="row" id="chips"><button data-act="chip" data-v="all" class="chip" aria-pressed="true" style="--c:var(--ink);--t:var(--card)">All lines</button><button data-act="chip" data-v="1" class="chip" aria-pressed="false" style="--c:#d9261c;--t:#fff">1</button><button data-act="chip" data-v="2" class="chip" aria-pressed="false" style="--c:#f5b800;--t:#17202d">2</button><button data-act="chip" data-v="3" class="chip" aria-pressed="false" style="--c:#8a5a33;--t:#fff">3</button><button data-act="chip" data-v="4" class="chip" aria-pressed="false" style="--c:#23408e;--t:#fff">4</button><button data-act="chip" data-v="4A" class="chip" aria-pressed="false" style="--c:#38a9dc;--t:#17202d">4A</button><button data-act="chip" data-v="5" class="chip" aria-pressed="false" style="--c:#078a45;--t:#fff">5</button><button data-act="chip" data-v="6" class="chip" aria-pressed="false" style="--c:#7b3f98;--t:#fff">6</button></div></div>
+        <button id="openSettings" class="btn-icon" type="button" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path></svg><span id="t-settings">Settings</span></button></div></header><div class="map-card"><div class="map-badge"><span class="badge-dot" id="bdot"></span><span id="btext">All lines</span></div><svg id="map" role="img" aria-label="Schematic metro map. The orange dot is the target station."></svg><div class="map-zoom" id="zoomControls" hidden><button type="button" id="zoomIn" aria-label="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out">−</button><button type="button" id="zoomReset" aria-label="Reset map view">⌖</button></div><div class="progress-track"><div class="progress-fill" id="pbar"></div></div></div><section class="dock" aria-label="Quiz controls"><div id="msg" aria-live="polite"></div><div id="opts"></div><form id="f"><input id="in" autocomplete="off" aria-label="Station name" placeholder="Type station name…"><button class="btn-primary" id="t-check">Check</button></form><div class="dock-footer"><div class="dock-actions"><button id="hint" class="btn-sec" type="button">Hint</button><button id="skip" class="btn-sec" type="button">I don’t know</button></div><button id="next" class="btn-primary" type="button">Next question →</button><button id="newRound" class="btn-primary" type="button" hidden>New 10-question round</button></div></section></main><div class="backdrop" id="backdrop"></div><aside inert class="drawer" id="drawer" aria-label="Quiz settings" aria-hidden="true"><div class="drawer-head"><h2 id="t-drawer-title">Settings</h2><button id="closeSettings" class="btn-sec" type="button" aria-label="Close settings">Close</button></div><div class="drawer-body"><div class="field"><div class="field-title" id="t-lang">Language</div><div class="lang-group" role="group" aria-label="Language"><button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button><button class="lang-btn" type="button" data-lang="es" aria-pressed="false">ES</button><button class="lang-btn" type="button" data-lang="de" aria-pressed="false">DE</button></div></div><div class="field"><div class="field-title" id="t-lines">Lines</div><div class="row" id="chips"><button data-act="chip" data-v="all" class="chip" aria-pressed="true" style="--c:var(--ink);--t:var(--card)">All lines</button><button data-act="chip" data-v="1" class="chip" aria-pressed="false" style="--c:#d9261c;--t:#fff">1</button><button data-act="chip" data-v="2" class="chip" aria-pressed="false" style="--c:#f5b800;--t:#17202d">2</button><button data-act="chip" data-v="3" class="chip" aria-pressed="false" style="--c:#8a5a33;--t:#fff">3</button><button data-act="chip" data-v="4" class="chip" aria-pressed="false" style="--c:#23408e;--t:#fff">4</button><button data-act="chip" data-v="4A" class="chip" aria-pressed="false" style="--c:#38a9dc;--t:#17202d">4A</button><button data-act="chip" data-v="5" class="chip" aria-pressed="false" style="--c:#078a45;--t:#fff">5</button><button data-act="chip" data-v="6" class="chip" aria-pressed="false" style="--c:#7b3f98;--t:#fff">6</button></div></div>
 <div class="field">
     <label for="md" id="t-mode">Mode</label><select id="md"><option value="pick" selected>Multiple choice</option><option value="type">Type the name</option><option value="study">Study mode</option></select></div><div class="field"><label for="qt" id="t-qtypes">Question types</label><select id="qt"><option value="mix">Mix (next, previous &amp; in-between)</option><option value="next">Next station only</option><option value="prev">Previous station only</option><option value="between" selected>In-between station only</option></select></div><div class="field"><label for="hs" id="t-hintstyle">Hint style</label><select id="hs"><option value="adj">Next &amp; previous stations</option><option value="near" selected>Nearby stations on map</option><option value="stretch">Wider line stretch (3 stops out)</option><option value="letter">First letter clue (text only)</option></select>
         <div class="field-title" id="t-targetcolor">Target color</div>
@@ -287,24 +292,50 @@
   </div>
 </div>
 </div><div class="drawer-foot"><button id="restart" class="btn-primary" type="button">Start new round</button></div></aside><script>
+  const store={
+  get(k){try{return localStorage.getItem(k)}catch{return null}},
+  set(k,v){try{localStorage.setItem(k,v)}catch{}}
+};
 const L=[["1","#d9261c","San Pablo@200,500;Neptuno;Pajaritos;Las Rejas;Ecuador;San Alberto Hurtado;Universidad de Santiago;Estación Central;Unión Latinoamericana;República;Los Héroes@600,500;La Moneda;Universidad de Chile@700,500;Santa Lucía;Universidad Católica;Baquedano@850,500;Salvador;Manuel Montt;Pedro de Valdivia;Los Leones@1050,500;Tobalaba@1110,500;El Golf;Alcántara;Escuela Militar;Manquehue;Hernando de Magallanes;Los Dominicos@1450,500"],["2","#f5b800","Vespucio Norte@600,80;Zapadores;Dorsal;Einstein;Cementerios;Cerro Blanco;Patronato;Puente Cal y Canto@600,350;Santa Ana@600,430;Los Héroes;Toesca;Parque O'Higgins;Rondizzoni;Franklin@600,660;El Llano;San Miguel;Lo Vial;Departamental;Ciudad del Niño;Lo Ovalle;El Parrón;La Cisterna@600,980;El Bosque;Observatorio;Copa Lo Martínez;Hospital El Pino@600,1140"],["3","#8a5a33","Plaza Quilicura@360,80;Lo Cruzat;Ferrocarril;Los Libertadores@480,140;Cardenal Caro;Vivaceta;Conchalí;Plaza Chacabuco;Hospitales;Puente Cal y Canto;Plaza de Armas@700,430;Universidad de Chile;Parque Almagro@700,545;Matta@750,600;Irarrázaval@850,600;Monseñor Eyzaguirre;Ñuñoa@950,600;Chile España;Villa Frei;Plaza Egaña@1160,660;Fernando Castillo Velasco@1270,660"],["4","#23408e","Tobalaba;Cristóbal Colón;Francisco Bilbao;Príncipe de Gales;Simón Bolívar;Plaza Egaña;Los Orientales;Grecia;Los Presidentes;Quilín;Las Torres;Macul;Vicuña Mackenna@1160,900;Vicente Valdés@1160,950;Rojas Magallanes;Trinidad;San José de la Estrella;Los Quillayes;Elisa Correa;Hospital Sótero del Río;Protectora de la Infancia;Las Mercedes;Plaza de Puente Alto@1160,1310"],["5","#078a45","Plaza de Maipú@80,860;Santiago Bueras;Del Sol;Monte Tabor;Las Parcelas;Laguna Sur;Barrancas;Pudahuel@80,580;San Pablo;Lo Prado@260,430;Blanqueado;Gruta de Lourdes;Quinta Normal;Cumming;Santa Ana;Plaza de Armas;Bellas Artes@775,430;Baquedano;Parque Bustamante;Santa Isabel;Irarrázaval;Ñuble@850,660;Rodrigo de Araya;Carlos Valdovinos;Camino Agrícola;San Joaquín;Pedrero;Mirador;Bellavista de La Florida;Vicente Valdés"],["6","#7b3f98","Cerrillos@300,780;Lo Valledor@360,720;Presidente Pedro Aguirre Cerda@450,660;Franklin;Bío Bío;Ñuble;Estadio Nacional;Ñuñoa;Inés de Suárez;Los Leones"],["4A","#38a9dc","La Cisterna;San Ramón;Santa Rosa;La Granja;Santa Julia@1040,980;Vicuña Mackenna"]];
 const I18N={
-    en:{theme:"Theme",title:"Santiago Metro",sub:"10-question round · Next, previous & in-between",settings:"Settings",studyBtn:"Study mode",exitStudy:"Exit study",close:"Close",lang:"Language",lines:"Lines",allLines:"All lines",linePrefix:"Line",mode:"Mode",pick:"Multiple choice",type:"Type the name",study:"Study mode",qtypes:"Question types",mix:"Mix (next, previous & in-between)",nextOnly:"Next station only",prevOnly:"Previous station only",betweenOnly:"In-between station only",hintstyle:"Hint style",adjHint:"Next & previous stations",nearHint:"Nearby stations on map",stretchHint:"Wider line stretch (3 stops out)",letterHint:"First letter clue (text only)",placeholder:"Type station name…",check:"Check",hint:"Hint",skip:"I don’t know",nextQ:"Next question →",newRound:"New 10-question round",restart:"Start new round",pillNext:"Next station",pillPrev:"Previous station",pillBetween:"In-between",pillStudy:"Study map",pillDone:"Round complete",qNext:q=>`Next station after ${q.ref}?`,qPrev:q=>`Previous station before ${q.ref}?`,qBetween:q=>`Which station is between ${q.a} and ${q.b}?`,qDir:q=>`Line ${q.line} · heading toward ${q.dir}`,qLine:q=>`Line ${q.line}`,studyHint:"Drag to pan, scroll to zoom, or tap any station to inspect.",correct:"Correct",notQuite:"Not quite",lineFmt:arr=>`${arr.length>1?"Lines":"Line"} ${new Intl.ListFormat("en",{type:"conjunction"}).format(arr)}`,cardStatus:(c,t)=>`Card ${c} / ${t}`,scoreStatus:(o,tr,q,t)=>`${q}/${t}`,studyDone:t=>`Finished all ${t} study cards.`,quizDone:(o,t)=>`Round complete — ${o} of ${t} correct.`,doneSub:"Start a new round or switch lines in Settings.",perf:"Perfect run!",good:"Solid knowledge of the network.",retry:"Try another round or switch hint styles in Settings.",letterClue:(ch,len,line)=>`Starts with "${ch}" · ${len} characters · Line ${line}`,targetColor:"Target color",pulse:"Pulse effect",pulseEnabled:"Enabled",pulseDisabled:"Disabled",},
-    es:{theme:"Tema",title:"Metro de Santiago",sub:"Ronda de 10 preguntas · Siguiente, anterior e intermedia",settings:"Ajustes",studyBtn:"Estudio",exitStudy:"Salir estudio",close:"Cerrar",lang:"Idioma",lines:"Líneas",allLines:"Todas las líneas",linePrefix:"Línea",mode:"Modo",pick:"Alternativas",type:"Escribir nombre",study:"Modo estudio",qtypes:"Tipos de pregunta",mix:"Mezcla (siguiente, anterior e intermedia)",nextOnly:"Solo estación siguiente",prevOnly:"Solo estación anterior",betweenOnly:"Solo estación intermedia",hintstyle:"Tipo de pista",adjHint:"Estaciones anterior y siguiente",nearHint:"Estaciones cercanas en el mapa",stretchHint:"Tramo más amplio (3 paradas)",letterHint:"Letra inicial (solo texto)",placeholder:"Escribe el nombre de la estación…",check:"Comprobar",hint:"Pista",skip:"No lo sé",nextQ:"Siguiente pregunta →",newRound:"Nueva ronda de 10",restart:"Iniciar nueva ronda",pillNext:"Siguiente",pillPrev:"Anterior",pillBetween:"Intermedia",pillStudy:"Mapa estudio",pillDone:"Ronda completa",qNext:q=>`¿Siguiente estación después de ${q.ref}?`,qPrev:q=>`¿Estación anterior a ${q.ref}?`,qBetween:q=>`¿Qué estación está entre ${q.a} y ${q.b}?`,qDir:q=>`Línea ${q.line} · hacia ${q.dir}`,qLine:q=>`Línea ${q.line}`,studyHint:"Arrastra para mover, usa la rueda para zoom o toca una estación.",correct:"Correcto",notQuite:"Casi",lineFmt:arr=>`${arr.length>1?"Líneas":"Línea"} ${new Intl.ListFormat("es",{type:"conjunction"}).format(arr)}`,cardStatus:(c,t)=>`Tarjeta ${c} / ${t}`,scoreStatus:(o,tr,q,t)=>`${q}/${t}`,studyDone:t=>`Completaste las ${t} tarjetas de estudio.`,quizDone:(o,t)=>`Ronda completa — ${o} de ${t} correctas.`,doneSub:"Inicia una nueva ronda o cambia de línea en Ajustes.",perf:"¡Ronda perfecta!",good:"Muy buen dominio de la red.",retry:"Prueba otra ronda o cambia las pistas en Ajustes.",letterClue:(ch,len,line)=>`Empieza con "${ch}" · ${len} caracteres · Línea ${line}`,targetColor:"Color del objetivo",pulse:"Efecto de pulso",pulseEnabled:"Activado",pulseDisabled:"Desactivado",},
-    de:{theme:"Thema",title:"Metro Santiago",sub:"10er-Runde · Nächste, vorherige & Zwischenstation",settings:"Einstellungen",studyBtn:"Lernmodus",exitStudy:"Beenden",close:"Schließen",lang:"Sprache",lines:"Linien",allLines:"Alle Linien",linePrefix:"Linie",mode:"Modus",pick:"Multiple Choice",type:"Name eintippen",study:"Lernmodus",qtypes:"Fragetypen",mix:"Mix (nächste, vorherige & dazwischen)",nextOnly:"Nur nächste Station",prevOnly:"Nur vorherige Station",betweenOnly:"Nur Zwischenstation",hintstyle:"Hinweisstil",adjHint:"Vorherige & nächste Station",nearHint:"Nahe Stationen auf der Karte",stretchHint:"Breiterer Abschnitt (3 Halte)",letterHint:"Anfangsbuchstabe (nur Text)",placeholder:"Stationsnamen eingeben…",check:"Prüfen",hint:"Hinweis",skip:"Weiß nicht",nextQ:"Nächste Frage →",newRound:"Neue 10er-Runde",restart:"Neue Runde starten",pillNext:"Nächste",pillPrev:"Vorherige",pillBetween:"Dazwischen",pillStudy:"Lernkarte",pillDone:"Runde beendet",qNext:q=>`Nächste Station nach ${q.ref}?`,qPrev:q=>`Vorherige Station vor ${q.ref}?`,qBetween:q=>`Welche Station liegt zwischen ${q.a} und ${q.b}?`,qDir:q=>`Linie ${q.line} · Richtung ${q.dir}`,qLine:q=>`Linie ${q.line}`,studyHint:"Ziehen zum Verschieben, scrollen zum Zoomen oder Station antippen.",correct:"Richtig",notQuite:"Nicht ganz",lineFmt:arr=>`${arr.length>1?"Linien":"Linie"} ${new Intl.ListFormat("de",{type:"conjunction"}).format(arr)}`,cardStatus:(c,t)=>`Karte ${c} / ${t}`,scoreStatus:(o,tr,q,t)=>`${q}/${t}`,studyDone:t=>`Alle ${t} Lernkarten abgeschlossen.`,quizDone:(o,t)=>`Runde beendet — ${o} von ${t} richtig.`,doneSub:"Starte eine neue Runde oder wähle in den Einstellungen andere Linien.",perf:"Perfekte Runde!",good:"Gute Netzkenntnis.",retry:"Starte eine neue Runde oder ändere den Hinweisstil.",letterClue:(ch,len,line)=>`Beginnt mit „${ch}“ · ${len} Zeichen · Linie ${line}`,targetColor:"Zielfarbe",pulse:"Pulseffekt",pulseEnabled:"Aktiviert",pulseDisabled:"Deaktiviert",}};
+    en:{theme:"Theme",title:"Santiago Metro",sub:"10-question round · Next, previous & in-between",settings:"Settings",studyBtn:"Study mode",exitStudy:"Exit study",close:"Close",lang:"Language",lines:"Lines",allLines:"All lines",linePrefix:"Line",mode:"Mode",pick:"Multiple choice",type:"Type the name",study:"Study mode",qtypes:"Question types",mix:"Mix (next, previous & in-between)",nextOnly:"Next station only",prevOnly:"Previous station only",betweenOnly:"In-between station only",hintstyle:"Hint style",adjHint:"Surrounding stations",nearHint:"Nearby stations on map",stretchHint:"Wider line stretch (3 stops out)",letterHint:"First letter clue (text only)",placeholder:"Type station name…",check:"Check",hint:"Hint",skip:"I don’t know",nextQ:"Next question →",newRound:"New 10-question round",restart:"Start new round",pillNext:"Next station",pillPrev:"Previous station",pillBetween:"In-between",pillStudy:"Study map",pillDone:"Round complete",qNext:q=>`Next station after ${q.ref}?`,qPrev:q=>`Previous station before ${q.ref}?`,qBetween:q=>`Which station is between ${q.a} and ${q.b}?`,qDir:q=>`Line ${q.line} · heading toward ${q.dir}`,qLine:q=>`Line ${q.line}`,studyHint:"Drag to pan, scroll to zoom, or tap any station to inspect.",correct:"Correct",notQuite:"Not quite",lineFmt:arr=>`${arr.length>1?"Lines":"Line"} ${new Intl.ListFormat("en",{type:"conjunction"}).format(arr)}`,cardStatus:(c,t)=>`Card ${c} / ${t}`,scoreStatus:(o,tr,q,t)=>`${q}/${t}`,studyDone:t=>`Finished all ${t} study cards.`,quizDone:(o,t)=>`Round complete — ${o} of ${t} correct.`,doneSub:"Start a new round or switch lines in Settings.",perf:"Perfect run!",good:"Solid knowledge of the network.",retry:"Try another round or switch hint styles in Settings.",letterClue:(ch,len,line)=>`Starts with "${ch}" · ${len} characters · Line ${line}`,targetColor:"Target color",pulse:"Pulse effect",pulseEnabled:"Enabled",pulseDisabled:"Disabled",},
+    es:{theme:"Tema",title:"Metro de Santiago",sub:"Ronda de 10 preguntas · Siguiente, anterior e intermedia",settings:"Ajustes",studyBtn:"Estudio",exitStudy:"Salir estudio",close:"Cerrar",lang:"Idioma",lines:"Líneas",allLines:"Todas las líneas",linePrefix:"Línea",mode:"Modo",pick:"Alternativas",type:"Escribir nombre",study:"Modo estudio",qtypes:"Tipos de pregunta",mix:"Mezcla (siguiente, anterior e intermedia)",nextOnly:"Solo estación siguiente",prevOnly:"Solo estación anterior",betweenOnly:"Solo estación intermedia",hintstyle:"Tipo de pista",adjHint:"Estaciones alrededor",nearHint:"Estaciones cercanas en el mapa",stretchHint:"Tramo más amplio (3 paradas)",letterHint:"Letra inicial (solo texto)",placeholder:"Escribe el nombre de la estación…",check:"Comprobar",hint:"Pista",skip:"No lo sé",nextQ:"Siguiente pregunta →",newRound:"Nueva ronda de 10",restart:"Iniciar nueva ronda",pillNext:"Siguiente",pillPrev:"Anterior",pillBetween:"Intermedia",pillStudy:"Mapa estudio",pillDone:"Ronda completa",qNext:q=>`¿Siguiente estación después de ${q.ref}?`,qPrev:q=>`¿Estación anterior a ${q.ref}?`,qBetween:q=>`¿Qué estación está entre ${q.a} y ${q.b}?`,qDir:q=>`Línea ${q.line} · hacia ${q.dir}`,qLine:q=>`Línea ${q.line}`,studyHint:"Arrastra para mover, usa la rueda para zoom o toca una estación.",correct:"Correcto",notQuite:"Casi",lineFmt:arr=>`${arr.length>1?"Líneas":"Línea"} ${new Intl.ListFormat("es",{type:"conjunction"}).format(arr)}`,cardStatus:(c,t)=>`Tarjeta ${c} / ${t}`,scoreStatus:(o,tr,q,t)=>`${q}/${t}`,studyDone:t=>`Completaste las ${t} tarjetas de estudio.`,quizDone:(o,t)=>`Ronda completa — ${o} de ${t} correctas.`,doneSub:"Inicia una nueva ronda o cambia de línea en Ajustes.",perf:"¡Ronda perfecta!",good:"Muy buen dominio de la red.",retry:"Prueba otra ronda o cambia las pistas en Ajustes.",letterClue:(ch,len,line)=>`Empieza con "${ch}" · ${len} caracteres · Línea ${line}`,targetColor:"Color del objetivo",pulse:"Efecto de pulso",pulseEnabled:"Activado",pulseDisabled:"Desactivado",},
+    de:{theme:"Thema",title:"Metro Santiago",sub:"10er-Runde · Nächste, vorherige & Zwischenstation",settings:"Einstellungen",studyBtn:"Lernmodus",exitStudy:"Beenden",close:"Schließen",lang:"Sprache",lines:"Linien",allLines:"Alle Linien",linePrefix:"Linie",mode:"Modus",pick:"Multiple Choice",type:"Name eintippen",study:"Lernmodus",qtypes:"Fragetypen",mix:"Mix (nächste, vorherige & dazwischen)",nextOnly:"Nur nächste Station",prevOnly:"Nur vorherige Station",betweenOnly:"Nur Zwischenstation",hintstyle:"Hinweisstil",adjHint:"Umliegende Stationen",nearHint:"Nahe Stationen auf der Karte",stretchHint:"Breiterer Abschnitt (3 Halte)",letterHint:"Anfangsbuchstabe (nur Text)",placeholder:"Stationsnamen eingeben…",check:"Prüfen",hint:"Hinweis",skip:"Weiß nicht",nextQ:"Nächste Frage →",newRound:"Neue 10er-Runde",restart:"Neue Runde starten",pillNext:"Nächste",pillPrev:"Vorherige",pillBetween:"Dazwischen",pillStudy:"Lernkarte",pillDone:"Runde beendet",qNext:q=>`Nächste Station nach ${q.ref}?`,qPrev:q=>`Vorherige Station vor ${q.ref}?`,qBetween:q=>`Welche Station liegt zwischen ${q.a} und ${q.b}?`,qDir:q=>`Linie ${q.line} · Richtung ${q.dir}`,qLine:q=>`Linie ${q.line}`,studyHint:"Ziehen zum Verschieben, scrollen zum Zoomen oder Station antippen.",correct:"Richtig",notQuite:"Nicht ganz",lineFmt:arr=>`${arr.length>1?"Linien":"Linie"} ${new Intl.ListFormat("de",{type:"conjunction"}).format(arr)}`,cardStatus:(c,t)=>`Karte ${c} / ${t}`,scoreStatus:(o,tr,q,t)=>`${q}/${t}`,studyDone:t=>`Alle ${t} Lernkarten abgeschlossen.`,quizDone:(o,t)=>`Runde beendet — ${o} von ${t} richtig.`,doneSub:"Starte eine neue Runde oder wähle in den Einstellungen andere Linien.",perf:"Perfekte Runde!",good:"Gute Netzkenntnis.",retry:"Starte eine neue Runde oder ändere den Hinweisstil.",letterClue:(ch,len,line)=>`Beginnt mit „${ch}“ · ${len} Zeichen · Linie ${line}`,targetColor:"Zielfarbe",pulse:"Pulseffekt",pulseEnabled:"Aktiviert",pulseDisabled:"Deaktiviert",}
+  };
+const A11Y={
+  en:{map:"Metro map. The highlighted dot is the target station.",zoomIn:"Zoom in",zoomOut:"Zoom out",zoomReset:"Reset map view",station:"Station name",controls:"Quiz controls",panel:"Quiz settings",
+    colors:["White","Orange","Red","Green","Blue","Purple","Black"],themes:["Default","Indigo","Midnight","Forest","Sunset","Ocean","Mono"],modes:{auto:"Color mode: automatic",light:"Color mode: light",dark:"Color mode: dark"}},
+  es:{map:"Mapa del metro. El punto destacado es la estación buscada.",zoomIn:"Acercar",zoomOut:"Alejar",zoomReset:"Restablecer mapa",station:"Nombre de la estación",controls:"Controles",panel:"Ajustes",
+    colors:["Blanco","Naranja","Rojo","Verde","Azul","Morado","Negro"],themes:["Predeterminado","Índigo","Medianoche","Bosque","Atardecer","Océano","Mono"],modes:{auto:"Modo de color: automático",light:"Modo de color: claro",dark:"Modo de color: oscuro"}},
+  de:{map:"Metroplan. Der markierte Punkt ist die gesuchte Station.",zoomIn:"Vergrößern",zoomOut:"Verkleinern",zoomReset:"Ansicht zurücksetzen",station:"Stationsname",controls:"Quizsteuerung",panel:"Einstellungen",
+    colors:["Weiß","Orange","Rot","Grün","Blau","Violett","Schwarz"],themes:["Standard","Indigo","Mitternacht","Wald","Sonnenuntergang","Ozean","Mono"],modes:{auto:"Farbmodus: automatisch",light:"Farbmodus: hell",dark:"Farbmodus: dunkel"}}
+};
+function applyA11y(){
+  const a=A11Y[lang],label=(el,text)=>el.setAttribute("aria-label",text);
+  label(svg,a.map);
+  ["zoomIn","zoomOut","zoomReset"].forEach(id=>label($(id),a[id]));
+  label($("in"),a.station);
+  label(document.querySelector(".dock"),a.controls);
+  label($("drawer"),a.panel);
+  label(document.querySelector(".lang-group"),T().lang);
+  document.querySelectorAll("#colorChips .chip").forEach((b,i)=>label(b,a.colors[i]));
+  document.querySelectorAll("#themeChips button").forEach((b,i)=>label(b,a.themes[i]));
+  document.querySelectorAll('#chips .chip:not([data-v="all"])').forEach(b=>label(b,`${T().linePrefix} ${b.dataset.v}`));
+  applyColorMode();
+}
 const ROUND_SIZE=10,FULL_VIEW=[0,0,1540,1360];
 const $=id=>document.getElementById(id),P={},S={},G={},svg=$("map");
 let paths="",dots="";
-let currentTheme=localStorage.getItem('theme')||'indigo';
-let colorMode=localStorage.getItem('colorMode')||'auto';
-let targetColor=localStorage.getItem('targetColor')||'#ff7a00';
-let pulseEnabled=localStorage.getItem('pulseEnabled')!=='false';
+let currentTheme=store.get('theme')||'indigo';
+let colorMode=store.get('colorMode')||'auto';
+let targetColor=store.get('targetColor')||'#ff7a00';
+let pulseEnabled=store.get('pulseEnabled')!=='false';
 for(const l of L){const a=l[2]=l[2].split(";").map(t=>{const[n,c]=t.split("@");if(c)P[n]=c.split(",").map(Number);return n});let i=0;a.forEach((n,j)=>{if(!j||!P[n])return;for(let k=i+1;k<j;k++)P[a[k]]=P[a[i]].map((v,d)=>v+(P[n][d]-v)*(k-i)/(j-i));i=j});paths+=`<path data-l="${l[0]}" stroke="${l[1]}" d="M${a.map(n=>P[n]).join("L")}"/>`;}
 for(const[id,,a]of L)a.forEach((n,j)=>{if(S[n])return S[n].push(id);S[n]=[id];const p=P[a[j-1]||n],q=P[a[j+1]||n],h=Math.abs(q[0]-p[0])>Math.abs(q[1]-p[1]);const t=h?'x="10" y="-5" transform="rotate(-45)"':id=="2"?'x="-13" y="4" text-anchor="end"':'x="13" y="4"';dots+=`<g data-n="${n}" transform="translate(${P[n]})"><circle r="6"/><text ${t}>${n}</text></g>`;});
 svg.innerHTML=paths+dots;
 svg.querySelectorAll("g").forEach(g=>G[g.dataset.n]=g);
 let lang="en",activeLine="all",lastQuizMode="pick";
-let view=FULL_VIEW.slice(),raf,timer,hintTimer,queue=[],cur=null,answered=false,ok=0,tries=0,qIndex=0;
+let view=FULL_VIEW.slice(),raf,timer,hintTimer,queue=[],cur=null,answered=false,ok=0,tries=0,qIndex=0,roundLen=ROUND_SIZE,lastRight=false,introTimers=[];
 const T=()=>I18N[lang];
 const updateQuizState=()=>{
   const active=!isStudy()&&!!cur;
@@ -317,6 +348,7 @@ function applyTargetSettings(){
     c.setAttribute('aria-pressed',String(c.dataset.v===targetColor));
   });
   $('pulseToggle').setAttribute('aria-pressed',String(pulseEnabled));
+  $('pulseToggle').textContent=pulseEnabled?T().pulseEnabled:T().pulseDisabled;
 }
 function applyTheme(){
   if(currentTheme==='default'){
@@ -341,20 +373,48 @@ function applyColorMode(){
   $('iconLight').classList.toggle('active',colorMode==='light');
   $('iconDark').classList.toggle('active',colorMode==='dark');
   // Update aria-label
-  const labels={auto:'Color mode: auto (follows system). Click to force light.',light:'Color mode: light. Click to force dark.',dark:'Color mode: dark. Click to follow system.'};
-  $('themeMode').setAttribute('aria-label',labels[colorMode]);
+  $('themeMode').setAttribute('aria-label',A11Y[lang].modes[colorMode]);
 }
 const isStudy=()=>$("md").value==="study";
 function setView(v){view=v.slice();svg.setAttribute("viewBox",view.join(" "));}
 function fly(n,instant){if(!n)return;cancelAnimationFrame(raf);const r=svg.getBoundingClientRect();if(!r.width||!r.height)return;const k=r.height/r.width,w=Math.max(360,r.width*.55),[x,y]=P[n];const from=view.slice(),to=[x-w/2,y-w*k/2,w,w*k],far=instant?0:Math.min(600,Math.hypot(from[0]+from[2]/2-x,from[1]+from[3]/2-y));const dur=instant||matchMedia("(prefers-reduced-motion:reduce)").matches?1:950,t0=performance.now();(function step(now){const t=Math.min(1,Math.max(0,(now-t0)/dur)),e=t*t*(3-2*t),b=Math.sin(Math.PI*e)*far;view=from.map((v,i)=>v+(to[i]-v)*e);svg.setAttribute("viewBox",[view[0]-b/2,view[1]-b*k/2,view[2]+b,view[3]+b*k].join(" "));if(t<1)raf=requestAnimationFrame(step);})(t0);}
 function resetStudyView(){cancelAnimationFrame(raf);setView(FULL_VIEW);}
 let drag=null;
-svg.addEventListener("pointerdown",e=>{if(!isStudy()||e.button!==0)return;cancelAnimationFrame(raf);const r=svg.getBoundingClientRect();drag={id:e.pointerId,x:e.clientX,y:e.clientY,vx:view[0],vy:view[1],scaleX:view[2]/r.width,scaleY:view[3]/r.height,moved:false};svg.setPointerCapture(e.pointerId);svg.classList.add("dragging");});
-svg.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>4)drag.moved=true;setView([drag.vx-dx*drag.scaleX,drag.vy-dy*drag.scaleY,view[2],view[3]]);});
-function endDrag(e){if(!drag||drag.id!==e.pointerId)return;const wasMoved=drag.moved;drag=null;svg.classList.remove("dragging");if(!wasMoved&&isStudy()){const g=e.target.closest("g[data-n]");if(g&&!g.classList.contains("dim")){const name=g.dataset.n;clearMapClasses();G[name].classList.add("target");$("msg").innerHTML=`${name}<span class="detail">${T().lineFmt(S[name])}</span>`;}}}
+const toMap=(x,y,m)=>new DOMPoint(x,y).matrixTransform(m);
+svg.addEventListener("pointerdown",e=>{
+  if(!isStudy()||e.button!==0)return;
+  cancelAnimationFrame(raf);
+  const m=svg.getScreenCTM().inverse();
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,m,from:toMap(e.clientX,e.clientY,m),vx:view[0],vy:view[1],moved:false,station:e.target.closest("g[data-n]")};
+  svg.setPointerCapture(e.pointerId);
+  svg.classList.add("dragging");
+});
+svg.addEventListener("pointermove",e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>4)drag.moved=true;
+  const p=toMap(e.clientX,e.clientY,drag.m);
+  setView([drag.vx-(p.x-drag.from.x),drag.vy-(p.y-drag.from.y),view[2],view[3]]);
+});
+function endDrag(e){
+  if(!drag||drag.id!==e.pointerId)return;
+  const {moved,station}=drag;
+  drag=null;
+  svg.classList.remove("dragging");
+  if(e.type!=="pointerup"||moved||!isStudy()||!station||station.classList.contains("dim"))return;
+  const name=station.dataset.n;
+  clearMapClasses();
+  station.classList.add("target");
+  $("msg").innerHTML=`${name}<span class="detail">${T().lineFmt(S[name])}</span>`;
+}
 svg.addEventListener("pointerup",endDrag);
 svg.addEventListener("pointercancel",endDrag);
-function zoomAt(factor,clientX,clientY){cancelAnimationFrame(raf);const r=svg.getBoundingClientRect();const px=clientX!=null?(clientX-r.left)/r.width:0.5;const py=clientY!=null?(clientY-r.top)/r.height:0.5;const nw=Math.min(2600,Math.max(220,view[2]*factor));const nh=nw*(view[3]/view[2]);const nx=view[0]+(view[2]-nw)*px;const ny=view[1]+(view[3]-nh)*py;setView([nx,ny,nw,nh]);}
+function zoomAt(factor,clientX,clientY){
+  cancelAnimationFrame(raf);
+  const r=svg.getBoundingClientRect();
+  const p=toMap(clientX??r.left+r.width/2,clientY??r.top+r.height/2,svg.getScreenCTM().inverse());
+  const w=Math.min(2600,Math.max(220,view[2]*factor)),k=w/view[2];
+  setView([p.x-(p.x-view[0])*k,p.y-(p.y-view[1])*k,w,view[3]*k]);
+}
 svg.addEventListener("wheel",e=>{if(!isStudy())return;e.preventDefault();zoomAt(e.deltaY>0?1.15:0.87,e.clientX,e.clientY);},{passive:false});
 $("zoomIn").onclick=()=>zoomAt(0.75);
 $("zoomOut").onclick=()=>zoomAt(1.33);
@@ -363,7 +423,7 @@ window.addEventListener("resize",()=>!isStudy()&&cur&&fly(cur.target,true));
 const stops=id=>L.find(l=>l[0]===id)[2];
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 const norm=t=>t.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/universidad/g,"u").replace(/presidente |puente /g,"").replace(/[^a-z0-9]/g,"");
-function applyLang(){const t=T();document.documentElement.lang=lang;$("t-title").textContent=t.title;$("t-sub").textContent=t.sub;$("t-settings").textContent=t.settings;$("t-study-btn").textContent=isStudy()?t.exitStudy:t.studyBtn;$("t-drawer-title").textContent=t.settings;$("closeSettings").textContent=t.close;$("closeSettings").setAttribute("aria-label",t.close);$("t-lang").textContent=t.lang;$("t-lines").textContent=t.lines;$("chips").querySelector('[data-v="all"]').textContent=t.allLines;$("t-mode").textContent=t.mode;$("md").options[0].textContent=t.pick;$("md").options[1].textContent=t.type;$("md").options[2].textContent=t.study;$("t-qtypes").textContent=t.qtypes;$("qt").options[0].textContent=t.mix;$("qt").options[1].textContent=t.nextOnly;$("qt").options[2].textContent=t.prevOnly;$("qt").options[3].textContent=t.betweenOnly;$("t-hintstyle").textContent=t.hintstyle;$("hs").options[0].textContent=t.adjHint;$("hs").options[1].textContent=t.nearHint;$("hs").options[2].textContent=t.stretchHint;$("hs").options[3].textContent=t.letterHint;$("t-targetcolor").textContent=t.targetColor;$("t-pulse").textContent=t.pulse;$("pulseToggle").textContent=pulseEnabled?t.pulseEnabled:t.pulseDisabled;$("in").placeholder=t.placeholder;$("t-check").textContent=t.check;$("hint").textContent=t.hint;$("skip").textContent=t.skip;$("next").textContent=t.nextQ;$("newRound").textContent=t.newRound;$("restart").textContent=t.restart;document.querySelectorAll(".lang-btn").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));updateBadge(activeLine);status();renderPromptText();$("t-theme").textContent=t.theme;}
+function applyLang(){const t=T();document.documentElement.lang=lang;$("t-title").textContent=t.title;$("t-sub").textContent=t.sub;$("t-settings").textContent=t.settings;$("t-study-btn").textContent=isStudy()?t.exitStudy:t.studyBtn;$("t-drawer-title").textContent=t.settings;$("closeSettings").textContent=t.close;$("closeSettings").setAttribute("aria-label",t.close);$("t-lang").textContent=t.lang;$("t-lines").textContent=t.lines;$("chips").querySelector('[data-v="all"]').textContent=t.allLines;$("t-mode").textContent=t.mode;$("md").options[0].textContent=t.pick;$("md").options[1].textContent=t.type;$("md").options[2].textContent=t.study;$("t-qtypes").textContent=t.qtypes;$("qt").options[0].textContent=t.mix;$("qt").options[1].textContent=t.nextOnly;$("qt").options[2].textContent=t.prevOnly;$("qt").options[3].textContent=t.betweenOnly;$("t-hintstyle").textContent=t.hintstyle;$("hs").options[0].textContent=t.adjHint;$("hs").options[1].textContent=t.nearHint;$("hs").options[2].textContent=t.stretchHint;$("hs").options[3].textContent=t.letterHint;$("t-targetcolor").textContent=t.targetColor;$("t-pulse").textContent=t.pulse;$("pulseToggle").textContent=pulseEnabled?t.pulseEnabled:t.pulseDisabled;$("in").placeholder=t.placeholder;$("t-check").textContent=t.check;$("hint").textContent=t.hint;$("skip").textContent=t.skip;$("next").textContent=t.nextQ;$("newRound").textContent=t.newRound;$("restart").textContent=t.restart;document.querySelectorAll(".lang-btn").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));updateBadge(activeLine);status();renderPromptText();$("t-theme").textContent=t.theme;applyA11y();}
 function buildQuestions(lineFilter,qType){const lines=lineFilter==="all"?L:L.filter(l=>l[0]===lineFilter);const types=qType==="mix"?["next","prev","between"]:[qType];const pool=[];for(const[id,,arr]of lines){const first=arr[0],last=arr[arr.length-1];for(let i=0;i<arr.length;i++){if(types.includes("next")&&i<arr.length-1)pool.push({kind:"next",line:id,target:arr[i+1],anchors:[arr[i]],ref:arr[i],dir:last});if(types.includes("prev")&&i>0)pool.push({kind:"prev",line:id,target:arr[i-1],anchors:[arr[i]],ref:arr[i],dir:first});if(types.includes("between")&&i>0&&i<arr.length-1)pool.push({kind:"between",line:id,target:arr[i],anchors:[arr[i-1],arr[i+1]],a:arr[i-1],b:arr[i+1]});}}return shuffle(pool).slice(0,ROUND_SIZE);}
 function updateBadge(id){
   const t=T();
@@ -372,33 +432,60 @@ function updateBadge(id){
   $("bdot").style.background=line?line[1]:"var(--accent)";
   $("btext").textContent=line?`${t.linePrefix} ${line[0]}`:t.allLines;
 }
-function status(){const t=T(),total=ROUND_SIZE;$("pbar").style.width=`${Math.min(100,(qIndex/total)*100)}%`;if(isStudy())$("score").textContent=t.pillStudy;else $("score").textContent=t.scoreStatus(ok,tries,Math.min(qIndex+(cur?1:0),total),total);}
+function status(){const t=T(),total=roundLen;$("pbar").style.width=`${Math.min(100,(qIndex/total)*100)}%`;if(isStudy())$("score").textContent=t.pillStudy;else $("score").textContent=t.scoreStatus(ok,tries,Math.min(qIndex+(cur&&!answered?1:0),total),total);}
 function clearMapClasses(){for(const n in G)G[n].classList.remove("target","anchor","known","hint")}
 function questionText(q){const t=T();if(q.kind==="next")return{pill:t.pillNext,title:t.qNext(q),sub:t.qDir(q)};if(q.kind==="prev")return{pill:t.pillPrev,title:t.qPrev(q),sub:t.qDir(q)};return{pill:t.pillBetween,title:t.qBetween(q),sub:t.qLine(q)};}
-function renderPromptText(){const t=T();if(isStudy()){$("msg").innerHTML=`${t.studyBtn}<span class="detail">${t.studyHint}</span>`;return;}if(!cur){$("msg").innerHTML=`${t.quizDone(ok,ROUND_SIZE)}<span class="detail">${ok===ROUND_SIZE?t.perf:ok>=7?t.good:t.retry}</span>`;return;}const qt=questionText(cur);if(answered){const right=norm($("in").value)===norm(cur.target)||$("opts").querySelector(".ok")&&!$("opts").querySelector(".no");$("msg").innerHTML=`<span class="${right?"ok-tag":"no-tag"}">${right?t.correct:t.notQuite}</span> — ${cur.target}<span class="detail">${t.lineFmt(S[cur.target])}</span>`;}else{$("msg").innerHTML=`${qt.title}<span class="detail">${qt.sub}</span>`;}}
-function start(){const study=isStudy();if(!study)lastQuizMode=$("md").value;$("studyToggle").setAttribute("aria-pressed",String(study));$("t-study-btn").textContent=study?T().exitStudy:T().studyBtn;$("zoomControls").hidden=!study;svg.classList.toggle("study",study);updateBadge(activeLine);for(const n in S)G[n].classList.toggle("dim",activeLine!=="all"&&!S[n].includes(activeLine));svg.querySelectorAll("path").forEach(p=>p.classList.toggle("dim",activeLine!=="all"&&p.dataset.l!==activeLine));clearTimeout(timer);hideHints();clearMapClasses();if(study){cur=null;answered=false;$("opts").innerHTML="";$("f").hidden=$("skip").hidden=$("hint").hidden=$("next").hidden=$("newRound").hidden=true;$("pbar").style.width="100%";status();renderPromptText();resetStudyView();return;}queue=buildQuestions(activeLine,$("qt").value);ok=tries=qIndex=0;cur=null;answered=false;$("newRound").hidden=true;updateQuizState();ask();}
+function renderPromptText(){
+  const t=T();if(isStudy()){$("msg").innerHTML=`${t.studyBtn}<span class="detail">${t.studyHint}</span>`;return;}
+  if(!cur){$("msg").innerHTML=`${t.quizDone(ok,roundLen)}<span class="detail">${ok===roundLen?t.perf:ok>=roundLen*.7?t.good:t.retry}</span>`;
+  return;}const qt=questionText(cur);
+  if(answered){
+    const right=lastRight;
+    $("msg").innerHTML=`<span class="${right?"ok-tag":"no-tag"}">${right?t.correct:t.notQuite}</span> — ${cur.target}<span class="detail">${t.lineFmt(S[cur.target])}</span>`;}else{$("msg").innerHTML=`${qt.title}<span class="detail">${qt.sub}</span>`;}}
+function start(){
+  const study=isStudy();if(!study)lastQuizMode=$("md").value;$("studyToggle").setAttribute("aria-pressed",String(study));$("t-study-btn").textContent=study?T().exitStudy:T().studyBtn;$("zoomControls").hidden=!study;svg.classList.toggle("study",study);updateBadge(activeLine);for(const n in S)G[n].classList.toggle("dim",activeLine!=="all"&&!S[n].includes(activeLine));svg.querySelectorAll("path").forEach(p=>p.classList.toggle("dim",activeLine!=="all"&&p.dataset.l!==activeLine));clearTimeout(timer);hideHints();
+  clearMapClasses();clearIntro();if(study){cur=null;answered=false;$("opts").innerHTML="";$("f").hidden=$("skip").hidden=$("hint").hidden=$("next").hidden=$("newRound").hidden=true;$("pbar").style.width="100%";status();renderPromptText();resetStudyView();return;}queue=buildQuestions(activeLine,$("qt").value);roundLen=queue.length;ok=tries=qIndex=0;cur=null;answered=false;$("newRound").hidden=true;updateQuizState();ask();}
 function hideHints(){clearTimeout(hintTimer);for(const n in G)G[n].classList.remove("hint")}
-function showHint(){if(!cur||answered||isStudy())return;hideHints();const style=$("hs").value,arr=stops(cur.line),idx=arr.indexOf(cur.target);if(style==="letter"){const note=document.createElement("span");note.className="hint-note";note.textContent=T().letterClue(cur.target[0],cur.target.length,cur.line);const old=$("msg").querySelector(".hint-note");if(old)old.remove();$("msg").append(note);return;}if(style==="adj")[arr[idx-1],arr[idx+1]].filter(Boolean).forEach(n=>G[n].classList.add("hint"));else if(style==="stretch"){for(let d=-3;d<=3;d++){const n=arr[idx+d];if(n&&n!==cur.target)G[n].classList.add("hint")}}else for(const n in S)if(n!==cur.target&&Math.hypot(P[n][0]-P[cur.target][0],P[n][1]-P[cur.target][1])<150)G[n].classList.add("hint");hintTimer=setTimeout(hideHints,6000);}
-function ask(){clearTimeout(timer);hideHints();clearMapClasses();cur=queue.shift()||null;answered=false;$("opts").innerHTML="";const typing=$("md").value==="type";$("f").hidden=!cur||!typing;$("skip").hidden=$("hint").hidden=!cur;$("next").hidden=true;$("newRound").hidden=!!cur;status();updateBadge(activeLine);updateQuizState();renderPromptText();if(!cur)return;G[cur.target].classList.add("target");cur.anchors.forEach(a=>G[a].classList.add("anchor"));if(typing){$("in").value="";$("in").focus({preventScroll:true})}else{let others=stops(cur.line).filter(n=>n!==cur.target&&!cur.anchors.includes(n));if(others.length<3)others=Object.keys(S).filter(n=>n!==cur.target);shuffle([cur.target,...shuffle(others).slice(0,3)]).forEach((n,i)=>{const b=document.createElement("button");b.innerHTML=`<span class="key">${i+1}</span><span>${n}</span>`;b.onclick=()=>answer(n,b);$("opts").append(b);});}
+function showHint(){if(!cur||answered||isStudy())return;hideHints();const style=$("hs").value,arr=stops(cur.line),idx=arr.indexOf(cur.target);if(style==="letter"){const note=document.createElement("span");note.className="hint-note";note.textContent=T().letterClue(cur.target[0],cur.target.length,cur.line);const old=$("msg").querySelector(".hint-note");if(old)old.remove();$("msg").append(note);return;}if(style==="adj"){const d=cur.kind==="between"?2:1;[arr[idx-d],arr[idx+d]].filter(Boolean).forEach(n=>G[n].classList.add("hint"));}else if(style==="stretch"){for(let d=-3;d<=3;d++){const n=arr[idx+d];if(n&&n!==cur.target)G[n].classList.add("hint")}}else for(const n in S)if(n!==cur.target&&Math.hypot(P[n][0]-P[cur.target][0],P[n][1]-P[cur.target][1])<150)G[n].classList.add("hint");hintTimer=setTimeout(hideHints,6000);}
+function distractors(q){
+  const a=stops(q.line),i=a.indexOf(q.target),valid=n=>n!==q.target&&!q.anchors.includes(n);
+  const near=a.filter((n,j)=>valid(n)&&Math.abs(j-i)>=2&&Math.abs(j-i)<=4);
+  const rest=a.filter(n=>valid(n)&&!near.includes(n));
+  return [...shuffle(near),...shuffle(rest)].slice(0,3);
+}
+function ask(){
+  clearTimeout(timer);hideHints();clearMapClasses();cur=queue.shift()||null;answered=false;$("opts").innerHTML="";const typing=$("md").value==="type";$("f").hidden=!cur||!typing;$("skip").hidden=$("hint").hidden=!cur;$("next").hidden=true;$("newRound").hidden=!!cur;status();updateBadge(activeLine);updateQuizState();renderPromptText();if(!cur)return;G[cur.target].classList.add("target");cur.anchors.forEach(a=>G[a].classList.add("anchor"));if(typing){$("in").value="";$("in").focus({preventScroll:true})}else{
+    shuffle([cur.target,...distractors(cur)]).forEach((n,i)=>{const b=document.createElement("button");
+    b.innerHTML=`<span class="key">${i+1}</span><span>${n}</span>`;b.onclick=()=>answer(n,b);$("opts").append(b);});
+  }
   if (qIndex === 0) {
     svg.classList.add('show-all');
-    setTimeout(() => {
-      svg.classList.add('fading-out');
-      setTimeout(() => {
-        svg.classList.remove('show-all', 'fading-out');
-        fly(cur.target);
-      }, 400);
-    }, 500);
+    introTimers=[
+      setTimeout(()=>svg.classList.add('fading-out'),400),
+      setTimeout(()=>{clearIntro();fly(cur.target)},800)
+    ];
   } else {
     fly(cur.target);
   }
 }
-function answer(text,btn){if(answered||!cur||isStudy())return;answered=true;tries++;qIndex++;hideHints();const right=norm(text)===norm(cur.target);if(right)ok++;const t=T();$("msg").innerHTML=`<span class="${right?"ok-tag":"no-tag"}">${right?t.correct:t.notQuite}</span> — ${cur.target}<span class="detail">${t.lineFmt(S[cur.target])}</span>`;G[cur.target].classList.add("known");for(const b of $("opts").children){if(b.lastChild.textContent===cur.target)b.classList.add("ok");b.disabled=true;}if(btn&&!right)btn.classList.add("no");$("f").hidden=$("skip").hidden=$("hint").hidden=true;$("next").hidden=false;$("next").focus({preventScroll:true});status();if(right)timer=setTimeout(ask,1200);}
-function setDrawer(open){$("drawer").classList.toggle("open",open);$("backdrop").classList.toggle("open",open);$("drawer").setAttribute("aria-hidden",String(!open));$("openSettings").setAttribute("aria-expanded",String(open));}
+function clearIntro(){
+  introTimers.forEach(clearTimeout);
+  introTimers=[];
+  svg.classList.remove('show-all','fading-out');
+}
+function answer(text,btn){if(answered||!cur||isStudy())return;answered=true;tries++;qIndex++;hideHints();const right=norm(text)===norm(cur.target);if(right)ok++;lastRight=right;if(!right&&!cur.retry){queue.push({...cur,retry:true});roundLen++;}const t=T();$("msg").innerHTML=`<span class="${right?"ok-tag":"no-tag"}">${right?t.correct:t.notQuite}</span> — ${cur.target}<span class="detail">${t.lineFmt(S[cur.target])}</span>`;G[cur.target].classList.add("known");for(const b of $("opts").children){if(b.lastChild.textContent===cur.target)b.classList.add("ok");b.disabled=true;}if(btn&&!right)btn.classList.add("no");$("f").hidden=$("skip").hidden=$("hint").hidden=true;$("next").hidden=false;$("next").focus({preventScroll:true});status();if(right)timer=setTimeout(ask,1200);}
+function setDrawer(open){
+  $("drawer").classList.toggle("open",open);
+  $("backdrop").classList.toggle("open",open);
+  $("drawer").inert=!open;
+  $("drawer").setAttribute("aria-hidden",String(!open));
+  $("openSettings").setAttribute("aria-expanded",String(open));
+  $(open?"closeSettings":"openSettings").focus({preventScroll:true});
+}
 $('themeMode').onclick=()=>{
   const order=['auto','light','dark'];
   colorMode=order[(order.indexOf(colorMode)+1)%3];
-  localStorage.setItem('colorMode',colorMode);
+  store.set('colorMode',colorMode);
   applyColorMode();
 };
 $("openSettings").onclick=()=>setDrawer(true);
@@ -406,7 +493,17 @@ $("closeSettings").onclick=$("backdrop").onclick=()=>setDrawer(false);
 $("studyToggle").onclick=()=>{$("md").value=isStudy()?lastQuizMode:"study";start();};
 document.querySelectorAll(".lang-btn").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;applyLang()});
 $("chips").onclick=e=>{const btn=e.target.closest('button[data-act="chip"]');if(!btn)return;activeLine=btn.dataset.v;$("chips").querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c===btn)));start();};
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("drawer").classList.contains("open")){setDrawer(false);return}if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT")return;const k=e.key.toLowerCase();if(["1","2","3","4"].includes(k)&&$("opts").children[k-1]&&!answered)$("opts").children[k-1].click();else if(k==="h"&&!$("hint").hidden)showHint();else if(k==="s"&&!$("skip").hidden)answer("");else if((k==="enter"||k===" ")&&!$("next").hidden&&document.activeElement!==$("next")){e.preventDefault();ask()}});
+document.addEventListener("keydown",e=>{
+  const open=$("drawer").classList.contains("open");
+  if(e.key==="Escape"&&open){setDrawer(false);return}
+  if(open||e.ctrlKey||e.metaKey||e.altKey||["INPUT","SELECT"].includes(e.target.tagName))return;
+  const k=e.key.toLowerCase();
+  if((k==="enter"||k===" ")&&e.target.closest("button"))return;
+  if(["1","2","3","4"].includes(k)&&$("opts").children[k-1]&&!answered)$("opts").children[k-1].click();
+  else if(k==="h"&&!$("hint").hidden)showHint();
+  else if(k==="s"&&!$("skip").hidden)answer("");
+  else if((k==="enter"||k===" ")&&!$("next").hidden){e.preventDefault();ask()}
+});
 $("f").onsubmit=e=>{e.preventDefault();if($("in").value.trim())answer($("in").value)};
 $("skip").onclick=()=>answer("");
 $("next").onclick=ask;
@@ -418,20 +515,20 @@ $('colorChips').onclick=e=>{
   const btn=e.target.closest('button[data-act="color"]');
   if(!btn)return;
   targetColor=btn.dataset.v;
-  localStorage.setItem('targetColor',targetColor);
+  store.set('targetColor',targetColor);
   applyTargetSettings();
 };
 
 $('pulseToggle').onclick=()=>{
   pulseEnabled=!pulseEnabled;
-  localStorage.setItem('pulseEnabled',String(pulseEnabled));
+  store.set('pulseEnabled',String(pulseEnabled));
   applyTargetSettings();
 };
 $('themeChips').onclick=e=>{
   const btn=e.target.closest('button[data-act="theme"]');
   if(!btn)return;
   currentTheme=btn.dataset.v;
-  localStorage.setItem('theme',currentTheme);
+  store.set('theme',currentTheme);
   applyTheme();
 };
 applyColorMode()
