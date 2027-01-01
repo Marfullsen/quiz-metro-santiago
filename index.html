@@ -702,9 +702,7 @@ function applyColorMode(){
   $("splashThemes").querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));
   $("splashThemes").onclick=$("themeChips").onclick;
   $("sp-start").onclick=()=>$("splash").close();
-  $("splash").onclose=()=>{
-    //store.set('seenSplash','1');start()
-  };
+  $("splash").onclose=()=>start();
 }
 const isStudy=()=>$("md").value==="study";
 function setView(v){view=v.slice();svg.setAttribute("viewBox",view.join(" "));}
@@ -781,11 +779,9 @@ function renderPromptText(){
     const right=lastRight;
     $("msg").innerHTML=`<span class="${right?"ok-tag":"no-tag"}">${right?t.correct:t.notQuite}</span> — ${cur.target}<span class="detail">${t.lineFmt(S[cur.target])}</span>`;}else{$("msg").innerHTML=`${qt.title}<span class="detail">${qt.sub}</span>`;}}
 function start(showSplash = false){
+  if(showSplash===true)$("splash").showModal();
   const study=isStudy();if(!study)lastQuizMode=$("md").value;$("studyToggle").setAttribute("aria-pressed",String(study));$("t-study-btn").textContent=study?T().exitStudy:T().studyBtn;$("zoomControls").hidden=!study;svg.classList.toggle("study",study);updateBadge(activeLine);for(const n in S)G[n].classList.toggle("dim",activeLine!=="all"&&!S[n].includes(activeLine));svg.querySelectorAll("path").forEach(p=>p.classList.toggle("dim",activeLine!=="all"&&p.dataset.l!==activeLine));clearTimeout(timer);hideHints();
-  clearMapClasses();clearIntro();if(study){cur=null;answered=false;$("opts").innerHTML="";$("f").hidden=$("skip").hidden=$("hint").hidden=$("next").hidden=$("newRound").hidden=true;$("pbar").style.width="100%";status();renderPromptText();resetStudyView();return;}queue=buildQuestions(activeLine,$("qt").value);roundLen=queue.length;ok=tries=qIndex=0;cur=null;answered=false;$("newRound").hidden=true;updateQuizState();ask();
-  if (showSplash === true) {
-    $("splash").showModal();
-  }
+  clearMapClasses();clearIntro();if(study){cur=null;answered=false;$("opts").innerHTML="";$("f").hidden=$("skip").hidden=$("hint").hidden=$("next").hidden=$("newRound").hidden=true;$("pbar").style.width="100%";status();renderPromptText();resetStudyView();return;}queue=buildQuestions(activeLine,$("qt").value);roundLen=queue.length;ok=tries=qIndex=0;cur=null;answered=false;$("newRound").hidden=true;updateQuizState();ask(); 
 }
 function hideHints(){clearTimeout(hintTimer);for(const n in G)G[n].classList.remove("hint")}
 function showHint(){if(!cur||answered||isStudy())return;hideHints();const style=$("hs").value,arr=stops(cur.line),idx=arr.indexOf(cur.target);if(style==="letter"){const note=document.createElement("span");note.className="hint-note";note.textContent=T().letterClue(cur.target[0],cur.target.length,cur.line);const old=$("msg").querySelector(".hint-note");if(old)old.remove();$("msg").append(note);return;}if(style==="adj"){const d=cur.kind==="between"?2:1;[arr[idx-d],arr[idx+d]].filter(Boolean).forEach(n=>G[n].classList.add("hint"));}else if(style==="stretch"){for(let d=-3;d<=3;d++){const n=arr[idx+d];if(n&&n!==cur.target)G[n].classList.add("hint")}}else for(const n in S)if(n!==cur.target&&Math.hypot(P[n][0]-P[cur.target][0],P[n][1]-P[cur.target][1])<150)G[n].classList.add("hint");hintTimer=setTimeout(hideHints,6000);}
@@ -800,6 +796,7 @@ function ask(){
     shuffle([cur.target,...distractors(cur)]).forEach((n,i)=>{const b=document.createElement("button");
     b.innerHTML=`<span class="key">${i+1}</span><span>${n}</span>`;b.onclick=()=>answer(n,b);$("opts").append(b);});
   }
+  if($("splash").open)return;
   if (qIndex === 0) {
     svg.classList.add('show-all');
     introTimers=[
