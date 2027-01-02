@@ -452,6 +452,4 @@ applyTheme();
 applyLang();
 applyTargetSettings();
 setView(FULL_VIEW);
-//start(true);
-start();
-addEventListener("load",showResults);
+start(true);
