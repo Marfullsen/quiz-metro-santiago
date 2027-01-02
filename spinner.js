@@ -26,6 +26,8 @@ window.createSpinner = container => {
     controls.minDistance = 4;
     controls.maxDistance = 20;
     controls.maxPolarAngle = Math.PI * 0.85;
+    controls.enabled = false;
+    renderer.domElement.style.cursor = 'pointer';
 
     function createSkyTexture() {
         const c = document.createElement('canvas');
