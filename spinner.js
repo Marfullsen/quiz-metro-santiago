@@ -230,6 +230,7 @@ window.createSpinner = container => {
     renderer.domElement.addEventListener('pointerup', (e) => {
         if (Math.hypot(e.clientX - downX, e.clientY - downY) <= 6) {
         spinVelocity += 0.05;
+        window.playSound?.('spin');
         }
     });
 

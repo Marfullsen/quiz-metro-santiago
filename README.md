@@ -42,3 +42,7 @@ No build step, server, or dependencies required.
 - Respects `prefers-reduced-motion` for camera fly animations.
 - Uses `aria-live` regions for score updates and quiz feedback.
 - Station coordinates are anchored at key interchanges and bends, with intermediate stations linearly interpolated—making it easy to adjust the schematic layout inside the `L` array in the script.
+
+## Credits
+
+Sound Effect by <a href="https://pixabay.com/users/universfield-28281460/">Universfield</a> from <a href="https://pixabay.com/sound-effects/">Pixabay</a>

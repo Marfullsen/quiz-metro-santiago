@@ -19,7 +19,7 @@ function applyA11y() {
   document.querySelectorAll("#colorChips .chip").forEach((b, i) => label(b, a.colors[i]));
   document.querySelectorAll(".theme-swatch").forEach((b, i) => label(b, a.themes[i % a.themes.length]));
   document.querySelectorAll('#chips .chip:not([data-v="all"])').forEach(b => label(b, `${T().linePrefix} ${b.dataset.v}`));
-  applyColorMode();
+  applyColorMode(); applySound();
 }
 
 const ROUND_SIZE = 10, FULL_VIEW = [0, 0, 1540, 1360];
@@ -50,7 +50,7 @@ for (const [id, , a] of L) a.forEach((n, j) => {
 svg.innerHTML = paths + dots;
 svg.querySelectorAll("g").forEach(g => G[g.dataset.n] = g);
 let lang = store.get('lang') || "en", activeLine = "all", lastQuizMode = "pick";
-let view = FULL_VIEW.slice(), raf, timer, hintTimer, queue = [], cur = null, answered = false, ok = 0, tries = 0, qIndex = 0, roundLen = ROUND_SIZE, lastRight = false, introTimers = [];
+let view = FULL_VIEW.slice(), raf, timer, hintTimer, queue = [], cur = null, answered = false, ok = 0, tries = 0, qIndex = 0, roundLen = ROUND_SIZE, lastRight=false,streak=0, introTimers = [];
 const T = () => I18N[lang];
 const updateQuizState = () => {
   const active = !isStudy() && !!cur;
@@ -76,6 +76,7 @@ function applyTheme() {
     c.setAttribute('aria-pressed', String(c.dataset.v === currentTheme));
   });
 }
+
 function applyColorMode() {
   if (colorMode === 'light') {
     document.documentElement.setAttribute('data-theme', 'light');
@@ -239,7 +240,7 @@ function renderPromptText() {
 }
 
 function start(showSplash = false) {
-  log=[];reviewAt=-1;
+  log=[];reviewAt=-1;streak=0;
   if (showSplash === true) $("splash").showModal();
   const study = isStudy(); if (!study) lastQuizMode = $("md").value;
   $("studyToggle").setAttribute("aria-pressed", String(study));
@@ -325,6 +326,8 @@ function answer(text, btn) {
   const right = norm(text) === norm(cur.target);
   if (right) ok++;
   lastRight = right;
+  streak=right?streak+1:0;
+  playSound(right?"ok":"no");
   log.push({q:cur,given:text,right});
   const rp = $("rp").value;
   if (!right && (rp === "learn" || (rp === "once" && !cur.retry))) { queue.push({ ...cur, retry: true }); roundLen++; }
@@ -417,6 +420,7 @@ function showResults(){
   $("rs-review").textContent=r.review;
   $("rs-again").textContent=r.again;
   $("results").showModal();
+  playSound("end");
   try{spin??=window.createSpinner?.($("rs-spin"));spin?.(true)}catch(e){console.warn(e)}
 }
 function showReview(i){
@@ -446,6 +450,63 @@ function showReview(i){
 $("rs-review").onclick=()=>{$("results").close();showReview(0);$("msg").scrollIntoView({block:"nearest"})};
 $("rs-again").onclick=()=>{$("results").close();start()};
 $("results").onclose=()=>spin?.(false);
+
+let soundOn=store.get('sound')!=='false',audio;
+const SOUNDS={ok:[660,880],no:[220,165],end:[523,659,784,1047],spin:[330,440,550]};
+let spinStreak=0,lastSpin=0;
+
+function playSound(name){
+  if(!soundOn)return;
+  let steps=0; // semitones
+  if(name==="ok")steps=Math.min(Math.max(streak-1,0),6)*2;
+  if(name==="spin"){
+    const now=performance.now();
+    spinStreak=now-lastSpin<1500?Math.min(spinStreak+1,6):0;
+    lastSpin=now;
+    steps=spinStreak*2;
+  }
+  const rate=2**(steps/12);
+  try{
+    audio??=new AudioContext();
+    audio.resume();
+    SOUNDS[name].forEach((freq,i)=>{
+      const t=audio.currentTime+i*.1,osc=audio.createOscillator(),gain=audio.createGain();
+      osc.type="triangle";
+      osc.frequency.value=freq*rate;
+      gain.gain.setValueAtTime(.15,t);
+      gain.gain.exponentialRampToValueAtTime(.001,t+.18);
+      osc.connect(gain).connect(audio.destination);
+      osc.start(t);
+      osc.stop(t+.2);
+    });
+  }catch(e){console.warn(e)}
+}
+
+function applySound(){
+  const [title,on,off]={en:["Sound","On","Off"],es:["Sonido","Activado","Desactivado"],de:["Ton","An","Aus"]}[lang];
+  $("t-sound").textContent=title;
+  $("soundToggle").textContent=soundOn?on:off;
+  $("soundToggle").setAttribute("aria-pressed",String(soundOn));
+}
+$("soundToggle").onclick=()=>{
+  soundOn=!soundOn;
+  store.set('sound',String(soundOn));
+  applySound();
+  playSound("ok");
+};
+
+const startSound=new Audio("start.mp3");
+startSound.preload="auto";
+startSound.volume=0.4;
+
+function playStart(){
+  if(!soundOn)return;
+  startSound.currentTime=0;
+  startSound.play().catch(e=>console.warn(e));
+}
+
+$("splash").addEventListener("close",playStart);
+["rs-again","newRound","restart"].forEach(id=>$(id).addEventListener("click",playStart));
 
 applyColorMode();
 applyTheme();
