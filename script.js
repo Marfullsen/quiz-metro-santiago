@@ -227,6 +227,7 @@ function questionText(q) {
 function renderPromptText() {
   const t = T();
   if (isStudy()) { $("msg").innerHTML = `${t.studyBtn}<span class="detail">${t.studyHint}</span>`; return; }
+  if(!cur&&reviewAt>=0){showReview(reviewAt);return}
   if (!cur) { $("msg").innerHTML = `${t.quizDone(ok, roundLen)}<span class="detail">${ok === roundLen ? t.perf : ok >= roundLen * .7 ? t.good : t.retry}</span>`; return; }
   const qt = questionText(cur);
   if (answered) {
@@ -238,6 +239,7 @@ function renderPromptText() {
 }
 
 function start(showSplash = false) {
+  log=[];reviewAt=-1;
   if (showSplash === true) $("splash").showModal();
   const study = isStudy(); if (!study) lastQuizMode = $("md").value;
   $("studyToggle").setAttribute("aria-pressed", String(study));
@@ -290,7 +292,7 @@ function ask() {
   const typing = $("md").value === "type";
   $("f").hidden = !cur || !typing; $("skip").hidden = $("hint").hidden = !cur;
   $("next").hidden = true; $("newRound").hidden = !!cur; status(); updateBadge(activeLine); updateQuizState(); renderPromptText();
-  if (!cur) { $("newRound").focus({ preventScroll: true }); return };
+  if (!cur) { $("newRound").focus({ preventScroll: true }); showResults(); return };
   G[cur.target].classList.add("target"); cur.anchors.forEach(a => G[a].classList.add("anchor"));
   if (typing) { $("in").value = ""; $("in").focus({ preventScroll: true }) }
   else {
@@ -323,6 +325,7 @@ function answer(text, btn) {
   const right = norm(text) === norm(cur.target);
   if (right) ok++;
   lastRight = right;
+  log.push({q:cur,given:text,right});
   const rp = $("rp").value;
   if (!right && (rp === "learn" || (rp === "once" && !cur.retry))) { queue.push({ ...cur, retry: true }); roundLen++; }
   const t = T();
@@ -364,7 +367,7 @@ $("chips").onclick = e => {
 document.addEventListener("keydown", e => {
   const open = $("drawer").classList.contains("open");
   if (e.key === "Escape" && open) { setDrawer(false); return }
-  if (open || $("splash").open || e.ctrlKey || e.metaKey || e.altKey || ["INPUT", "SELECT"].includes(e.target.tagName)) return;
+  if (open || $("results").open|| $("splash").open || e.ctrlKey || e.metaKey || e.altKey || ["INPUT", "SELECT"].includes(e.target.tagName)) return;
   const k = e.key.toLowerCase();
   if ((k === "enter" || k === " ") && e.target.closest("button")) return;
   if (["1", "2", "3", "4"].includes(k) && $("opts").children[k - 1] && !answered) $("opts").children[k - 1].click();
@@ -400,9 +403,55 @@ $('themeChips').onclick = e => {
   applyTheme();
 };
 
+const R={
+  en:{title:"Round complete",review:"Review questions",again:"Play again",yours:"Your answer",right:"Correct answer",prev:"← Previous",next:"Next →"},
+  es:{title:"Ronda completa",review:"Revisar preguntas",again:"Jugar de nuevo",yours:"Tu respuesta",right:"Respuesta correcta",prev:"← Anterior",next:"Siguiente →"},
+  de:{title:"Runde beendet",review:"Fragen ansehen",again:"Nochmal spielen",yours:"Deine Antwort",right:"Richtige Antwort",prev:"← Zurück",next:"Weiter →"}
+};
+let log=[],reviewAt=-1,spin;
+function showResults(){
+  const t=T(),r=R[lang];
+  $("rs-title").textContent=r.title;
+  $("rs-score").textContent=t.quizDone(ok,roundLen);
+  $("rs-note").textContent=ok===roundLen?t.perf:ok>=roundLen*.7?t.good:t.retry;
+  $("rs-review").textContent=r.review;
+  $("rs-again").textContent=r.again;
+  $("results").showModal();
+  try{spin??=window.createSpinner?.($("rs-spin"));spin?.(true)}catch(e){console.warn(e)}
+}
+function showReview(i){
+  reviewAt=i;
+  const {q,given,right}=log[i],r=R[lang],text=questionText(q);
+  const add=(parent,tag,content,cls="")=>{const el=document.createElement(tag);el.textContent=content;el.className=cls;parent.append(el);return el};
+  const msg=$("msg");
+  msg.textContent="";
+  add(msg,"span",`${right?"✓":"✗"} ${i+1}/${log.length} `,right?"ok-tag":"no-tag");
+  add(msg,"span",text.title);
+  add(msg,"span",text.sub,"detail");
+  add(msg,"div",`${r.yours}: ${given||"—"}`);
+  add(msg,"div",`${r.right}: ${q.target}`);
+  paintLine(q.line);
+  $("opts").textContent="";
+  [[r.prev,i-1],[r.next,i+1]].forEach(([label,j])=>{
+    const b=add($("opts"),"button",label);
+    b.type="button";
+    b.disabled=!log[j];
+    b.onclick=()=>showReview(j);
+  });
+  clearMapClasses();
+  G[q.target].classList.add("target","known");
+  q.anchors.forEach(a=>G[a].classList.add("anchor"));
+  fly(q.target);
+}
+$("rs-review").onclick=()=>{$("results").close();showReview(0);$("msg").scrollIntoView({block:"nearest"})};
+$("rs-again").onclick=()=>{$("results").close();start()};
+$("results").onclose=()=>spin?.(false);
+
 applyColorMode();
 applyTheme();
 applyLang();
 applyTargetSettings();
 setView(FULL_VIEW);
-start(true);
+//start(true);
+start();
+addEventListener("load",showResults);

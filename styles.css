@@ -235,6 +235,16 @@ h1{margin:0;font-size:18px;font-weight:750;letter-spacing:-.02em}.sub{font-size:
 #splash .sp-head{display:grid;justify-items:center;gap:4px}
 #splash .sp-head svg{width:56px;height:56px}
 #sp-start{justify-self:center;min-width:180px;margin-top: 5px;}
+
+#results{width:min(440px,92vw);max-height:92vh;border:none;border-radius:1.75rem;padding:20px;background:var(--surface);color:var(--fg);box-shadow:var(--shadow);text-align:center}
+#results[open]{display:grid;gap:10px}
+#results::backdrop{background:rgb(12 15 20 / .6)}
+#results h2,#results p{margin:0}
+#rs-spin{width:100%;height:min(260px,35vh);border:0;border-radius:1rem;background:#4a90d9}
+.rs-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#rs-spin{overflow:hidden}
+#rs-spin canvas{display:block}
+
 @media (max-width:600px), (max-height:500px){
   #splash .field:has(> dl){display:none}
 }

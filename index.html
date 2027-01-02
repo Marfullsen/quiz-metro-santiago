@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Metro de Santiago, Station Quiz</title>
   <meta name="description" content="A quiz for learning Santiago Metro stations.">
+  <script type="importmap">
+  {"imports":{
+    "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }}
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -257,6 +263,17 @@
     </div>
     <button class="btn-primary" type="button" id="sp-start" autofocus></button>
   </dialog>
+  <dialog id="results" aria-labelledby="rs-title">
+    <div id="rs-spin" aria-hidden="true"></div>
+    <h2 id="rs-title"></h2>
+    <p id="rs-score"></p>
+    <p id="rs-note"></p>
+    <div class="rs-actions">
+      <button type="button" class="btn-sec" id="rs-review"></button>
+      <button type="button" class="btn-primary" id="rs-again" autofocus></button>
+    </div>
+  </dialog>
+  <script type="module" src="./spinner.js"></script>
   <script src="translations.js"></script>
   <script src="script.js"></script>
 </body>
